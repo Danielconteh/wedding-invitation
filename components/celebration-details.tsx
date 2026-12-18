@@ -61,7 +61,7 @@ const dressCodeColors = [
   { name: "Chocolate brown", color: "#402010" },
 ];
 const schedule = [
-  { time: "12:30pm", label: "Wedding ceremony", venue: "Kingdom Hall", address: "10 Lunar Street, Kissy, Freetown, SL", text: "Join us as Isata and Daniel exchange their vows." },
+  { time: "12:30pm", label: "Wedding ceremony", venue: "Kingdom Hall of Jehovah's Witnesses", address: "10 Lunar Street, Kissy, Freetown", text: "Join us as Isata and Daniel exchange their vows." },
   { time: "5:00 PM", label: "Wedding dinner", venue: "20/20 Entertainment Hall", address: "Approved School Road, Portee, Freetown, Western Area", text: "Join us for dinner as we celebrate Isata and Daniel." }
 ];
 const videos = [

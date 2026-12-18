@@ -157,7 +157,7 @@ export default function InvitationExperience({ passcode }: Props) {
                 <div className="invitation-readable mt-5 space-y-1 text-[11px] leading-5 text-[#3b271c] sm:text-xs">
                   <p><span className="font-semibold uppercase tracking-[.12em]">Ceremony</span> · 12:30pm</p>
                   <p>10 Lunar Street, Kissy</p>
-                  <p>Kingdom Hall, Freetown, SL</p>
+                  <p>Kingdom Hall of Jehovah's Witnesses, Freetown</p>
                 </div>
                 <motion.button
                   initial={{ opacity: 0, y: 10 }}

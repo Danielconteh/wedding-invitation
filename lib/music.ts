@@ -82,6 +82,7 @@ function schedulerLoop() {
 
 export async function ensureAudioContext() {
   if (typeof window === "undefined") return false;
+  if (document.visibilityState !== "visible" || !document.hasFocus()) return false;
   if (!ctx) {
     const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     ctx = new Ctor();
@@ -96,6 +97,10 @@ export async function ensureAudioContext() {
       if (error instanceof DOMException && error.name === "NotAllowedError") return false;
       throw error;
     }
+  }
+  if (document.visibilityState !== "visible" || !document.hasFocus()) {
+    if (ctx.state === "running") await ctx.suspend();
+    return false;
   }
   return ctx.state === "running";
 }

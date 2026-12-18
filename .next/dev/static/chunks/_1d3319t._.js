@@ -108,8 +108,8 @@ const schedule = [
     {
         time: "12:30pm",
         label: "Wedding ceremony",
-        venue: "Kingdom Hall",
-        address: "10 Lunar Street, Kissy, Freetown, SL",
+        venue: "Kingdom Hall of Jehovah's Witnesses",
+        address: "10 Lunar Street, Kissy, Freetown",
         text: "Join us as Isata and Daniel exchange their vows."
     },
     {
@@ -1800,7 +1800,7 @@ function InvitationExperience({ passcode }) {
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                children: "Kingdom Hall, Freetown, SL"
+                                                                children: "Kingdom Hall of Jehovah's Witnesses, Freetown"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/invitation-experience.tsx",
                                                                 lineNumber: 160,
@@ -2838,6 +2838,9 @@ function MusicPlayer() {
     _s();
     const [playing, setPlaying] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [visible, setVisible] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const playingRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
+    const wantsPlayback = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(true);
+    const activeRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(false);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "MusicPlayer.useEffect": ()=>{
             // Show the player after a brief delay
@@ -2851,50 +2854,114 @@ function MusicPlayer() {
     }["MusicPlayer.useEffect"], []);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "MusicPlayer.useEffect": ()=>{
-            let active = true;
-            const resumeOnInteraction = {
-                "MusicPlayer.useEffect.resumeOnInteraction": ()=>{
-                    void (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["startMusic"])().then({
-                        "MusicPlayer.useEffect.resumeOnInteraction": (started)=>{
-                            if (!active || !started) return;
-                            setPlaying(true);
-                            window.removeEventListener("pointerdown", resumeOnInteraction);
-                            window.removeEventListener("keydown", resumeOnInteraction);
-                        }
-                    }["MusicPlayer.useEffect.resumeOnInteraction"]).catch({
-                        "MusicPlayer.useEffect.resumeOnInteraction": (error)=>console.error("Unable to start wedding music:", error)
-                    }["MusicPlayer.useEffect.resumeOnInteraction"]);
+            activeRef.current = true;
+            const setPlaybackState = {
+                "MusicPlayer.useEffect.setPlaybackState": (isPlaying)=>{
+                    playingRef.current = isPlaying;
+                    setPlaying(isPlaying);
                 }
-            }["MusicPlayer.useEffect.resumeOnInteraction"];
-            void (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["startMusic"])().then({
-                "MusicPlayer.useEffect": (started)=>{
-                    if (!active) return;
-                    setPlaying(started);
-                    if (!started) {
-                        window.addEventListener("pointerdown", resumeOnInteraction);
-                        window.addEventListener("keydown", resumeOnInteraction);
+            }["MusicPlayer.useEffect.setPlaybackState"];
+            const pageIsFocused = {
+                "MusicPlayer.useEffect.pageIsFocused": ()=>document.visibilityState === "visible" && document.hasFocus()
+            }["MusicPlayer.useEffect.pageIsFocused"];
+            const resumeWhenFocused = {
+                "MusicPlayer.useEffect.resumeWhenFocused": async ()=>{
+                    if (!activeRef.current || !wantsPlayback.current || !pageIsFocused()) return;
+                    try {
+                        const started = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["startMusic"])();
+                        if (!activeRef.current) {
+                            if (started) await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["pauseMusic"])();
+                            return;
+                        }
+                        if (!pageIsFocused()) {
+                            if (started) await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["pauseMusic"])();
+                            setPlaybackState(false);
+                            return;
+                        }
+                        setPlaybackState(started);
+                    } catch (error) {
+                        console.error("Unable to start wedding music:", error);
                     }
                 }
-            }["MusicPlayer.useEffect"]).catch({
-                "MusicPlayer.useEffect": (error)=>console.error("Unable to start wedding music:", error)
-            }["MusicPlayer.useEffect"]);
+            }["MusicPlayer.useEffect.resumeWhenFocused"];
+            const pauseWhenUnfocused = {
+                "MusicPlayer.useEffect.pauseWhenUnfocused": ()=>{
+                    if (pageIsFocused() || !playingRef.current) return;
+                    void (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["pauseMusic"])().catch({
+                        "MusicPlayer.useEffect.pauseWhenUnfocused": (error)=>console.error("Unable to pause wedding music:", error)
+                    }["MusicPlayer.useEffect.pauseWhenUnfocused"]);
+                    setPlaybackState(false);
+                }
+            }["MusicPlayer.useEffect.pauseWhenUnfocused"];
+            const resumeOnInteraction = {
+                "MusicPlayer.useEffect.resumeOnInteraction": ()=>{
+                    void resumeWhenFocused();
+                }
+            }["MusicPlayer.useEffect.resumeOnInteraction"];
+            const syncFocusPlayback = {
+                "MusicPlayer.useEffect.syncFocusPlayback": ()=>{
+                    if (pageIsFocused()) void resumeWhenFocused();
+                    else pauseWhenUnfocused();
+                }
+            }["MusicPlayer.useEffect.syncFocusPlayback"];
+            document.addEventListener("visibilitychange", syncFocusPlayback);
+            window.addEventListener("blur", pauseWhenUnfocused);
+            window.addEventListener("focus", syncFocusPlayback);
+            window.addEventListener("pageshow", syncFocusPlayback);
+            window.addEventListener("pointerdown", resumeOnInteraction);
+            window.addEventListener("keydown", resumeOnInteraction);
+            void resumeWhenFocused();
             return ({
                 "MusicPlayer.useEffect": ()=>{
-                    active = false;
+                    activeRef.current = false;
+                    document.removeEventListener("visibilitychange", syncFocusPlayback);
+                    window.removeEventListener("blur", pauseWhenUnfocused);
+                    window.removeEventListener("focus", syncFocusPlayback);
+                    window.removeEventListener("pageshow", syncFocusPlayback);
                     window.removeEventListener("pointerdown", resumeOnInteraction);
                     window.removeEventListener("keydown", resumeOnInteraction);
+                    if (playingRef.current) {
+                        void (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["pauseMusic"])().catch({
+                            "MusicPlayer.useEffect": (error)=>console.error("Unable to pause wedding music:", error)
+                        }["MusicPlayer.useEffect"]);
+                        playingRef.current = false;
+                    }
                 }
             })["MusicPlayer.useEffect"];
         }
     }["MusicPlayer.useEffect"], []);
-    async function toggle() {
-        if (playing) {
-            await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["pauseMusic"])();
-            setPlaying(false);
-        } else {
-            setPlaying(await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["startMusic"])());
+    const toggle = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCallback"])({
+        "MusicPlayer.useCallback[toggle]": async ()=>{
+            if (playingRef.current) {
+                wantsPlayback.current = false;
+                try {
+                    await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["pauseMusic"])();
+                } catch (error) {
+                    console.error("Unable to pause wedding music:", error);
+                }
+                playingRef.current = false;
+                setPlaying(false);
+            } else {
+                wantsPlayback.current = true;
+                if (document.visibilityState !== "visible" || !document.hasFocus()) {
+                    setPlaying(false);
+                    return;
+                }
+                try {
+                    const started = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["startMusic"])();
+                    if (document.visibilityState !== "visible" || !document.hasFocus()) {
+                        if (started) await (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$music$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["pauseMusic"])();
+                        setPlaying(false);
+                        return;
+                    }
+                    playingRef.current = started;
+                    setPlaying(started);
+                } catch (error) {
+                    console.error("Unable to start wedding music:", error);
+                }
+            }
         }
-    }
+    }["MusicPlayer.useCallback[toggle]"], []);
     if (!visible) return null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
         initial: {
@@ -2920,12 +2987,8 @@ function MusicPlayer() {
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                     className: "relative grid h-7 w-7 place-items-center",
-                    children: playing ? // Sound waves icon
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].span, {
-                        className: "flex items-end gap-[2px] h-5",
-                        animate: {
-                            opacity: 1
-                        },
+                    children: playing ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].span, {
+                        className: "flex h-5 items-end gap-[2px]",
                         children: [
                             1,
                             2,
@@ -2946,54 +3009,33 @@ function MusicPlayer() {
                                 className: "w-[3px] rounded-full bg-[#c96b3c]"
                             }, i, false, {
                                 fileName: "[project]/components/music-player.tsx",
-                                lineNumber: 70,
+                                lineNumber: 134,
                                 columnNumber: 17
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/components/music-player.tsx",
-                        lineNumber: 68,
+                        lineNumber: 132,
                         columnNumber: 13
                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
                         viewBox: "0 0 24 24",
                         className: "h-5 w-5 text-[#c1a58f]",
-                        fill: "none",
-                        stroke: "currentColor",
-                        strokeWidth: "1.5",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                d: "M9 18V5l12-2v13"
-                            }, void 0, false, {
-                                fileName: "[project]/components/music-player.tsx",
-                                lineNumber: 80,
-                                columnNumber: 15
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                cx: 6,
-                                cy: 18,
-                                r: 3
-                            }, void 0, false, {
-                                fileName: "[project]/components/music-player.tsx",
-                                lineNumber: 80,
-                                columnNumber: 43
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                cx: 18,
-                                cy: 16,
-                                r: 3
-                            }, void 0, false, {
-                                fileName: "[project]/components/music-player.tsx",
-                                lineNumber: 80,
-                                columnNumber: 74
-                            }, this)
-                        ]
-                    }, void 0, true, {
+                        fill: "currentColor",
+                        "aria-hidden": "true",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                            d: "M7 5h4v14H7zM15 5h4v14h-4z"
+                        }, void 0, false, {
+                            fileName: "[project]/components/music-player.tsx",
+                            lineNumber: 144,
+                            columnNumber: 15
+                        }, this)
+                    }, void 0, false, {
                         fileName: "[project]/components/music-player.tsx",
-                        lineNumber: 79,
+                        lineNumber: 143,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/music-player.tsx",
-                    lineNumber: 65,
+                    lineNumber: 130,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3001,22 +3043,22 @@ function MusicPlayer() {
                     children: playing ? "Pause music" : "Play music"
                 }, void 0, false, {
                     fileName: "[project]/components/music-player.tsx",
-                    lineNumber: 84,
+                    lineNumber: 148,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/music-player.tsx",
-            lineNumber: 61,
+            lineNumber: 126,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/music-player.tsx",
-        lineNumber: 55,
+        lineNumber: 120,
         columnNumber: 5
     }, this);
 }
-_s(MusicPlayer, "6RcZW+BZNcrq0quM7uN25cR6GoI=");
+_s(MusicPlayer, "ebRAtPPwEwqUxv6RBDjASc8DChY=");
 _c = MusicPlayer;
 var _c;
 __turbopack_context__.k.register(_c, "MusicPlayer");
@@ -3147,6 +3189,7 @@ function schedulerLoop() {
 async function ensureAudioContext() {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
     ;
+    if (document.visibilityState !== "visible" || !document.hasFocus()) return false;
     if (!ctx) {
         const Ctor = window.AudioContext || window.webkitAudioContext;
         ctx = new Ctor();
@@ -3161,6 +3204,10 @@ async function ensureAudioContext() {
             if (error instanceof DOMException && error.name === "NotAllowedError") return false;
             throw error;
         }
+    }
+    if (document.visibilityState !== "visible" || !document.hasFocus()) {
+        if (ctx.state === "running") await ctx.suspend();
+        return false;
     }
     return ctx.state === "running";
 }

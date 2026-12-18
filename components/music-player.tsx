@@ -1,11 +1,14 @@
 "use client";
 import { pauseMusic, startMusic } from "@/lib/music";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function MusicPlayer() {
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
+  const playingRef = useRef(false);
+  const wantsPlayback = useRef(true);
+  const activeRef = useRef(false);
 
   useEffect(() => {
     // Show the player after a brief delay
@@ -14,40 +17,102 @@ export default function MusicPlayer() {
   }, []);
 
   useEffect(() => {
-    let active = true;
-    const resumeOnInteraction = () => {
-      void startMusic().then(started => {
-        if (!active || !started) return;
-        setPlaying(true);
-        window.removeEventListener("pointerdown", resumeOnInteraction);
-        window.removeEventListener("keydown", resumeOnInteraction);
-      }).catch(error => console.error("Unable to start wedding music:", error));
+    activeRef.current = true;
+
+    const setPlaybackState = (isPlaying: boolean) => {
+      playingRef.current = isPlaying;
+      setPlaying(isPlaying);
     };
 
-    void startMusic().then(started => {
-      if (!active) return;
-      setPlaying(started);
-      if (!started) {
-        window.addEventListener("pointerdown", resumeOnInteraction);
-        window.addEventListener("keydown", resumeOnInteraction);
+    const pageIsFocused = () => document.visibilityState === "visible" && document.hasFocus();
+
+    const resumeWhenFocused = async () => {
+      if (!activeRef.current || !wantsPlayback.current || !pageIsFocused()) return;
+      try {
+        const started = await startMusic();
+        if (!activeRef.current) {
+          if (started) await pauseMusic();
+          return;
+        }
+        if (!pageIsFocused()) {
+          if (started) await pauseMusic();
+          setPlaybackState(false);
+          return;
+        }
+        setPlaybackState(started);
+      } catch (error) {
+        console.error("Unable to start wedding music:", error);
       }
-    }).catch(error => console.error("Unable to start wedding music:", error));
+    };
+
+    const pauseWhenUnfocused = () => {
+      if (pageIsFocused() || !playingRef.current) return;
+      void pauseMusic().catch(error => console.error("Unable to pause wedding music:", error));
+      setPlaybackState(false);
+    };
+
+    const resumeOnInteraction = () => {
+      void resumeWhenFocused();
+    };
+
+    const syncFocusPlayback = () => {
+      if (pageIsFocused()) void resumeWhenFocused();
+      else pauseWhenUnfocused();
+    };
+
+    document.addEventListener("visibilitychange", syncFocusPlayback);
+    window.addEventListener("blur", pauseWhenUnfocused);
+    window.addEventListener("focus", syncFocusPlayback);
+    window.addEventListener("pageshow", syncFocusPlayback);
+    window.addEventListener("pointerdown", resumeOnInteraction);
+    window.addEventListener("keydown", resumeOnInteraction);
+    void resumeWhenFocused();
 
     return () => {
-      active = false;
+      activeRef.current = false;
+      document.removeEventListener("visibilitychange", syncFocusPlayback);
+      window.removeEventListener("blur", pauseWhenUnfocused);
+      window.removeEventListener("focus", syncFocusPlayback);
+      window.removeEventListener("pageshow", syncFocusPlayback);
       window.removeEventListener("pointerdown", resumeOnInteraction);
       window.removeEventListener("keydown", resumeOnInteraction);
+      if (playingRef.current) {
+        void pauseMusic().catch(error => console.error("Unable to pause wedding music:", error));
+        playingRef.current = false;
+      }
     };
   }, []);
 
-  async function toggle() {
-    if (playing) {
-      await pauseMusic();
+  const toggle = useCallback(async () => {
+    if (playingRef.current) {
+      wantsPlayback.current = false;
+      try {
+        await pauseMusic();
+      } catch (error) {
+        console.error("Unable to pause wedding music:", error);
+      }
+      playingRef.current = false;
       setPlaying(false);
     } else {
-      setPlaying(await startMusic());
+      wantsPlayback.current = true;
+      if (document.visibilityState !== "visible" || !document.hasFocus()) {
+        setPlaying(false);
+        return;
+      }
+      try {
+        const started = await startMusic();
+        if (document.visibilityState !== "visible" || !document.hasFocus()) {
+          if (started) await pauseMusic();
+          setPlaying(false);
+          return;
+        }
+        playingRef.current = started;
+        setPlaying(started);
+      } catch (error) {
+        console.error("Unable to start wedding music:", error);
+      }
     }
-  }
+  }, []);
 
   if (!visible) return null;
 
@@ -64,8 +129,7 @@ export default function MusicPlayer() {
       >
         <span className="relative grid h-7 w-7 place-items-center">
           {playing ? (
-            // Sound waves icon
-            <motion.span className="flex items-end gap-[2px] h-5" animate={{ opacity: 1 }}>
+            <motion.span className="flex h-5 items-end gap-[2px]">
               {[1, 2, 3].map((i) => (
                 <motion.span
                   key={i}
@@ -76,8 +140,8 @@ export default function MusicPlayer() {
               ))}
             </motion.span>
           ) : (
-            <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#c1a58f]" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M9 18V5l12-2v13" /><circle cx={6} cy={18} r={3} /><circle cx={18} cy={16} r={3} />
+            <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#c1a58f]" fill="currentColor" aria-hidden="true">
+              <path d="M7 5h4v14H7zM15 5h4v14h-4z" />
             </svg>
           )}
         </span>
