@@ -6,6 +6,7 @@
     "/api/gate/check-in": {},
     "/api/gate/verify": {},
     "/api/households/[code]": {},
+    "/api/invitation/pdf": {},
     "/api/memory/moderate": {},
     "/api/memory/photos": {}
   }

@@ -6,9 +6,31 @@ import { createPortal } from "react-dom";
 const WEDDING_DATE = new Date("2027-04-24T17:00:00Z");
 
 const timeline = [
-  { year: "2019", title: "A chance hello", text: "Isata and Daniel met over coffee after a mutual friend insisted they would get along. One long conversation became the beginning of everything." },
-  { year: "2023", title: "The question", text: "At sunset, surrounded by the people and places that shaped them, Daniel asked Isata to make their next chapter official." },
-  { year: "2027", title: "The celebration", text: "Now, with immense gratitude, they invite you to witness the promise they are making to one another." }
+  {
+    year: "2019",
+    title: "Just Friends (Or So We Said)",
+    text: "It all started with simple conversations and endless laughter. She loved being around me—she said she enjoyed our talks and the fun we shared—and somehow, one hello turned into something neither of us could ignore."
+  },
+  {
+    year: "2021",
+    title: "She Made Me Wait—Then Said Yes",
+    text: "I finally asked her to be my lover. She insisted on taking it slow, wanting to be sure. But by the end of that year, she looked at me and said yes—and that one word changed everything."
+  },
+  {
+    year: "2024",
+    title: "One Step Further",
+    text: "Three years later, I asked if we could take our love to another level. This time, there was no hesitation—just a smile, a heartbeat, and a yes that felt like coming home."
+  },
+  {
+    year: "2025",
+    title: "Meeting the Family",
+    text: "Then came the moment I met her family. Nervous smiles, warm welcomes, and the quiet realization that this was no longer just our story—it was becoming a shared future."
+  },
+  {
+    year: "2027",
+    title: "The Promise",
+    text: "Now, with immense gratitude and full hearts, we invite you to witness the promise we are making to one another—a celebration of every yes that brought us here."
+  }
 ];
 const party = [
   { role: "Maid of honour", name: "Fatmata Conteh", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=480&q=85" },
@@ -32,18 +54,18 @@ const gallery = [
 ];
 const visibleGalleryCount = 8;
 const dressCodeColors = [
-  { name: "Burnt Orange", color: "#CC5500" },
-  { name: "Rust", color: "#B7410E" },
-  { name: "Chocolate Brown", color: "#3E2723" },
-  { name: "Cognac", color: "#9A463D" },
-  { name: "Chestnut", color: "#954535" },
-  { name: "Champagne Gold", color: "#F7E7CE" },
-  { name: "Warm Champagne", color: "#E8D5B7" },
-  { name: "Muted Gold", color: "#D4AF7A" },
+  { name: "Burnt orange", color: "#A04010" },
+  { name: "Deep rust", color: "#803010" },
+  { name: "Champagne gold", color: "#D0C0A0" },
+  { name: "Chestnut brown", color: "#603030" },
+  { name: "Chocolate brown", color: "#402010" },
 ];
 const schedule = [
-  { time: "12:30 PM", label: "Wedding ceremony", venue: "Kingdom of Jehovah's Witnesses", address: "10 Lunar Street", text: "Join us as Isata and Daniel exchange their vows." },
-  { time: "5:00 PM", label: "Wedding dinner", venue: "", address: "", text: "Join us for dinner as we celebrate Isata and Daniel." }
+  { time: "12:30pm", label: "Wedding ceremony", venue: "Kingdom Hall", address: "10 Lunar Street, Kissy, Freetown, SL", text: "Join us as Isata and Daniel exchange their vows." },
+  { time: "5:00 PM", label: "Wedding dinner", venue: "20/20 Entertainment Hall", address: "Approved School Road, Portee, Freetown, Western Area", text: "Join us for dinner as we celebrate Isata and Daniel." }
+];
+const videos = [
+  { id: "Scxs7L0vhZ4", title: "Isata and Daniel's engagement film" },
 ];
 
 type TabKey = "story" | "gallery" | "party";
@@ -72,8 +94,8 @@ function CountdownTimer() {
     <div className="mt-8 flex justify-center gap-3 sm:gap-5">
       {units.map((u) => (
         <div key={u.label} className="w-20 rounded-xl border border-[#c96b3c]/20 bg-[#352319] py-4 text-center shadow-lg sm:w-24">
-          <p className="font-serif text-3xl text-[#f5efe6] sm:text-4xl">{String(u.value).padStart(2, "0")}</p>
-          <p className="mt-1 text-[9px] font-semibold uppercase tracking-[.2em] text-[#c96b3c]">{u.label}</p>
+          <p className="invitation-readable invitation-numerals text-3xl text-[#f5efe6] sm:text-4xl">{String(u.value).padStart(2, "0")}</p>
+          <p className="invitation-readable mt-1 text-[9px] font-semibold uppercase tracking-[.2em] text-[#c96b3c]">{u.label}</p>
         </div>
       ))}
     </div>
@@ -83,6 +105,7 @@ function CountdownTimer() {
 export default function CelebrationDetails() {
   const [activeTab, setActiveTab] = useState<TabKey>("story");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [videoIndex, setVideoIndex] = useState(0);
 
   useEffect(() => {
     if (lightboxIndex === null) return;
@@ -113,17 +136,11 @@ export default function CelebrationDetails() {
           <p className="mt-3 text-sm text-[#c1a58f]">{WEDDING_DATE.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
         </div>
         <CountdownTimer />
-        <div className="relative mt-8 w-full bg-[#f8f0e5] p-3 shadow-[0_12px_32px_rgba(0,0,0,.35)] sm:p-4">
-          <div className="absolute inset-1.5 border border-[#c96b3c]/50 sm:inset-2" />
-          <div className="absolute inset-2.5 border border-[#c96b3c]/20 sm:inset-3.5" />
-          <span className="absolute left-2 top-1 z-10 font-serif text-lg text-[#c96b3c] sm:left-3 sm:top-2">❧</span>
-          <span className="absolute right-2 top-1 z-10 -scale-x-100 font-serif text-lg text-[#c96b3c] sm:right-3 sm:top-2">❧</span>
-          <span className="absolute bottom-1 left-2 z-10 rotate-180 font-serif text-lg text-[#c96b3c] sm:bottom-2 sm:left-3">❧</span>
-          <span className="absolute bottom-1 right-2 z-10 rotate-180 scale-x-[-1] font-serif text-lg text-[#c96b3c] sm:bottom-2 sm:right-3">❧</span>
+        <div className="relative mt-8 w-full">
           <img
-            src={gallery[0]}
-            alt="A wedding-day moment for Isata and Daniel"
-            className="aspect-[1.45/1] w-full border border-[#c96b3c]/25 object-cover sm:aspect-[1.8/1]"
+            src="/images/wedding-couple-transparent.png"
+            alt="Illustration of Isata and Daniel together"
+            className="aspect-[1.45/1] w-full object-contain sm:aspect-[1.8/1]"
           />
         </div>
       </section>
@@ -139,28 +156,21 @@ export default function CelebrationDetails() {
             <motion.article key={item.label} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .4 }} transition={{ delay: index * .08 }} className="relative overflow-hidden rounded-2xl border border-[#c96b3c]/30 bg-gradient-to-br from-[#493024] to-[#2b1c14] p-5 shadow-[0_12px_28px_rgba(0,0,0,.2)]">
               <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-4 text-6xl text-[#c96b3c]/15">❀</span>
               <span aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-2 rotate-45 text-6xl text-[#e8d5b7]/10">❀</span>
-              <div className="relative flex items-center gap-4 border-b border-[#e8d5b7]/15 pb-4">
+              <div className="relative flex items-center gap-3 border-b border-[#e8d5b7]/15 pb-4 sm:gap-4">
                 <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#e8d5b7]/40 text-xl text-[#e8d5b7]">❀</span>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-[9px] font-semibold uppercase tracking-[.25em] text-[#c1a58f]">You are invited to</p>
                   <h3 className="mt-1 font-serif text-xl text-[#f5efe6]">{item.label}</h3>
                 </div>
-                <p className="ml-auto shrink-0 font-serif text-lg text-[#e8d5b7]">{item.time}</p>
+                <p className="invitation-readable invitation-numerals shrink-0 text-right text-sm font-semibold tracking-wide text-[#e8d5b7] sm:text-base">{item.time}</p>
               </div>
-              <div className="relative pl-[3.75rem] pt-3">
-                <p className="text-sm leading-6 text-[#c1a58f]">{item.text}</p>
-                {item.venue && <p className="mt-2 text-sm font-medium text-[#f5efe6]">{item.venue}</p>}
-                {item.address && <p className="mt-1 text-xs tracking-wide text-[#c1a58f]">{item.address}</p>}
+              <div className="relative pl-0 pt-3 sm:pl-[3.75rem]">
+                <p className="invitation-readable text-sm leading-6 text-[#c1a58f]">{item.text}</p>
+                {item.venue && <p className="invitation-readable mt-2 break-words text-sm font-medium leading-6 text-[#f5efe6]">{item.venue}</p>}
+                {item.address && <p className="invitation-readable mt-1 break-words text-xs leading-5 tracking-wide text-[#c1a58f]">{item.address}</p>}
               </div>
             </motion.article>
           ))}
-        </div>
-        <div className="relative mx-auto mt-7 flex min-h-28 max-w-sm flex-col items-center justify-center overflow-hidden rounded-[50%] border border-double border-[#e8d5b7]/80 bg-[#352319] px-5 py-6 text-center shadow-[0_10px_28px_rgba(0,0,0,.25)]">
-          <div className="pointer-events-none absolute inset-1.5 rounded-[50%] border border-[#c96b3c]/60" />
-          <span aria-hidden="true" className="absolute left-4 text-xl text-[#e8d5b7]">❀</span>
-          <span aria-hidden="true" className="absolute right-4 -scale-x-100 text-xl text-[#e8d5b7]">❀</span>
-          <p className="relative text-[9px] font-semibold uppercase tracking-[.3em] text-[#e8d5b7]">Dinner time</p>
-          <p className="relative mt-2 font-serif text-2xl italic text-[#f8f0e5]">5:00 PM</p>
         </div>
       </section>
 
@@ -168,21 +178,21 @@ export default function CelebrationDetails() {
       <section>
         <div className="text-center">
           <p className="text-[10px] font-semibold uppercase tracking-[.38em] text-[#c96b3c]">Dress code</p>
-          <h2 className="mt-3 font-serif text-4xl text-[#f5efe6]">Garden party elegance</h2>
-          <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#c1a58f]">
-            We would love to see you in warm, earthy tones — burnt orange, brown, or champagne gold.
+          <h2 className="mt-3 font-serif text-4xl text-[#f5efe6]">Formal elegance</h2>
+          <p className="invitation-readable mx-auto mt-4 max-w-md text-sm leading-7 text-[#c1a58f]">
+            We would love to see you in warm, earthy shades of burnt orange, champagne gold, and brown.
             Gentlemen: linen suits encouraged. Ladies: midi or floor-length dresses. No jeans, please.
           </p>
         </div>
-        <div className="mt-7 flex flex-wrap justify-center gap-4">
+        <div className="mt-7 grid grid-cols-5 gap-2">
           {dressCodeColors.map(({ name, color }) => (
-            <span key={name} className="group relative" title={name}>
+            <span key={name} className="group flex min-w-0 flex-col items-center gap-2 text-center" title={name} aria-label={name}>
               <span
-                aria-label={name}
-                className="block h-10 w-10 rounded-full border border-white/50 shadow-[0_3px_10px_rgba(0,0,0,.3)] ring-1 ring-black/20"
+                aria-hidden="true"
+                className="block h-10 w-10 rounded-full border border-white/50 shadow-[0_3px_10px_rgba(0,0,0,.3)] ring-1 ring-black/20 sm:h-12 sm:w-12"
                 style={{ backgroundColor: color }}
               />
-              <span className="sr-only">{name}</span>
+              <span className="invitation-readable text-[8px] leading-tight text-[#c1a58f] sm:text-[9px]">{name}</span>
             </span>
           ))}
         </div>
@@ -201,7 +211,7 @@ export default function CelebrationDetails() {
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`relative flex-1 rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors duration-300 ${activeTab === tab.key ? "text-[#21150f]" : "text-[#c1a58f] hover:text-[#f5efe6]"}`}
+              className={`relative flex-1 rounded-full px-1 md:px-2 py-2.5 text-xs uppercase tracking-wider transition-colors duration-300 ${activeTab === tab.key ? "text-[#21150f]" : "text-[#c1a58f] hover:text-[#f5efe6]"}`}
             >
               {activeTab === tab.key && (
                 <motion.span layoutId="tab-pill" className="absolute inset-0 rounded-full bg-[#c96b3c]" transition={{ type: "spring", stiffness: 300, damping: 30 }} />
@@ -260,9 +270,34 @@ export default function CelebrationDetails() {
                     </button>
                   </div>
                 )}
-                <div className="mt-6 overflow-hidden border border-[#c96b3c]/20 bg-stone-900 shadow-xl">
-                  <div className="aspect-video">
-                    <iframe className="h-full w-full" src="https://www.youtube-nocookie.com/embed/Scxs7L0vhZ4?rel=0" title="Isata and Daniel's engagement film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+                <div className="mt-6 overflow-hidden rounded-xl border border-[#c96b3c]/25 bg-[#352319] shadow-xl">
+                  <div className="relative aspect-video">
+                    <iframe
+                      key={videos[videoIndex].id}
+                      className="h-full w-full"
+                      src={`https://www.youtube-nocookie.com/embed/${videos[videoIndex].id}?rel=0`}
+                      title={videos[videoIndex].title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                    <button
+                      type="button"
+                      aria-label="Previous video"
+                      disabled={videos.length < 2}
+                      onClick={() => setVideoIndex(index => (index - 1 + videos.length) % videos.length)}
+                      className="absolute left-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#21150f]/80 text-2xl text-[#f8f0e5] transition hover:bg-[#c96b3c] disabled:cursor-not-allowed disabled:opacity-40"
+                    >‹</button>
+                    <button
+                      type="button"
+                      aria-label="Next video"
+                      disabled={videos.length < 2}
+                      onClick={() => setVideoIndex(index => (index + 1) % videos.length)}
+                      className="absolute right-3 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-[#21150f]/80 text-2xl text-[#f8f0e5] transition hover:bg-[#c96b3c] disabled:cursor-not-allowed disabled:opacity-40"
+                    >›</button>
+                  </div>
+                  <div className="flex items-center justify-between px-4 py-3">
+                    <p className="invitation-readable min-w-0 truncate pr-3 text-xs text-[#e8d5b7]">{videos[videoIndex].title}</p>
+                    <p className="invitation-readable invitation-numerals shrink-0 text-xs text-[#c1a58f]">{videoIndex + 1} / {videos.length}</p>
                   </div>
                 </div>
               </motion.div>

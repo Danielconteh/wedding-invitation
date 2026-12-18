@@ -1,0 +1,3 @@
+module.exports=[6011,a=>{a.v({className:"pinyon_script_22011237-module__Lvj0XW__className",variable:"pinyon_script_22011237-module__Lvj0XW__variable"})},33290,a=>{"use strict";var b=a.i(7997),c=a.i(6011);let d={className:c.default.className,style:{fontFamily:"'Pinyon Script', 'Pinyon Script Fallback'",fontWeight:400,fontStyle:"normal"}};null!=c.default.variable&&(d.variable=c.default.variable),a.s(["default",0,function({children:a}){return(0,b.jsx)("html",{lang:"en",children:(0,b.jsx)("body",{className:d.variable,children:a})})},"metadata",0,{title:"A Celebration of Love",description:"Wedding invitation"}],33290)},70864,function(a){a.n(a.i(33290))}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0z70lo_._.js.map

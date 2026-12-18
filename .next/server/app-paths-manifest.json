@@ -7,6 +7,7 @@
   "/api/gate/check-in/route": "app/api/gate/check-in/route.js",
   "/api/gate/verify/route": "app/api/gate/verify/route.js",
   "/api/households/[code]/route": "app/api/households/[code]/route.js",
+  "/api/invitation/pdf/route": "app/api/invitation/pdf/route.js",
   "/api/memory/moderate/route": "app/api/memory/moderate/route.js",
   "/api/memory/photos/route": "app/api/memory/photos/route.js",
   "/gate/page": "app/gate/page.js",

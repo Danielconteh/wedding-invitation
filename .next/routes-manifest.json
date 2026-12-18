@@ -83,6 +83,12 @@
       "namedRegex": "^/api/gate/verify(?:/)?$"
     },
     {
+      "page": "/api/invitation/pdf",
+      "regex": "^/api/invitation/pdf(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/invitation/pdf(?:/)?$"
+    },
+    {
       "page": "/api/memory/moderate",
       "regex": "^/api/memory/moderate(?:/)?$",
       "routeKeys": {},
