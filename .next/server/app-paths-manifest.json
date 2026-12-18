@@ -1,0 +1,15 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/api/admin/households/[code]/route": "app/api/admin/households/[code]/route.js",
+  "/api/admin/households/route": "app/api/admin/households/route.js",
+  "/api/gate/check-in/route": "app/api/gate/check-in/route.js",
+  "/api/gate/verify/route": "app/api/gate/verify/route.js",
+  "/api/households/[code]/route": "app/api/households/[code]/route.js",
+  "/api/memory/moderate/route": "app/api/memory/moderate/route.js",
+  "/api/memory/photos/route": "app/api/memory/photos/route.js",
+  "/gate/page": "app/gate/page.js",
+  "/invite/page": "app/invite/page.js",
+  "/page": "app/page.js"
+}

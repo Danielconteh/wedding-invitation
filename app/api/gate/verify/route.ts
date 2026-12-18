@@ -1,0 +1,7 @@
+import { NextResponse } from "next/server";
+import { householdByCode } from "@/lib/store";
+import { passcodeFromPayload } from "@/lib/passcode";
+export const runtime = "nodejs";
+function responseFor(household: NonNullable<Awaited<ReturnType<typeof householdByCode>>>) { return { valid: true, household: { ...household, attending_count: household.guests.filter((g) => g.attending).length } }; }
+export async function GET(request: Request) { const code = new URL(request.url).searchParams.get("code") ?? ""; const household = await householdByCode(passcodeFromPayload(code)); return household ? NextResponse.json(responseFor(household)) : NextResponse.json({ valid: false, error: "Invitation not found" }, { status: 404 }); }
+export async function POST(request: Request) { try { const { payload, passcode } = await request.json(); const household = await householdByCode(passcodeFromPayload(payload ?? passcode)); if (!household) return NextResponse.json({ valid: false, error: "Pass not recognised" }, { status: 404 }); return NextResponse.json({ valid: true, household: { household_name: household.household_name, passcode: household.passcode, total_seats: household.total_seats, attending_count: household.guests.filter((g) => g.attending).length, checked_in: household.checked_in, checked_in_at: household.checked_in_at } }); } catch { return NextResponse.json({ valid: false, error: "Invalid request" }, { status: 400 }); } }

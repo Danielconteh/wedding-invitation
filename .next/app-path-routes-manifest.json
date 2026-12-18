@@ -1,0 +1,15 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/admin/page": "/admin",
+  "/api/admin/households/[code]/route": "/api/admin/households/[code]",
+  "/api/admin/households/route": "/api/admin/households",
+  "/api/gate/check-in/route": "/api/gate/check-in",
+  "/api/gate/verify/route": "/api/gate/verify",
+  "/api/households/[code]/route": "/api/households/[code]",
+  "/api/memory/moderate/route": "/api/memory/moderate",
+  "/api/memory/photos/route": "/api/memory/photos",
+  "/gate/page": "/gate",
+  "/invite/page": "/invite",
+  "/page": "/"
+}

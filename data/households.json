@@ -1,0 +1,20 @@
+{
+  "households": [
+    {
+      "id": "a7be949c-4d14-4d5f-9829-b9169e3fc100",
+      "household_name": "The Kamara Family",
+      "passcode": "WED-8K2P",
+      "total_seats": 4,
+      "rsvp_status": "pending",
+      "checked_in": false,
+      "checked_in_at": null,
+      "phone": "+232 76 123 456",
+      "email": "kamara.family@example.com",
+      "guests": [
+        { "id": "g-001", "household_id": "a7be949c-4d14-4d5f-9829-b9169e3fc100", "full_name": "Amara Kamara", "is_child": false, "attending": true, "dietary_requirements": "", "plus_one_allowed": true, "plus_one_attending": false, "table_number": "3", "seat_number": "12" },
+        { "id": "g-002", "household_id": "a7be949c-4d14-4d5f-9829-b9169e3fc100", "full_name": "Ibrahim Kamara", "is_child": false, "attending": true, "dietary_requirements": "Vegetarian", "plus_one_allowed": false, "plus_one_attending": false, "table_number": "3", "seat_number": "13" },
+        { "id": "g-003", "household_id": "a7be949c-4d14-4d5f-9829-b9169e3fc100", "full_name": "Zainab Kamara", "is_child": true, "attending": false, "dietary_requirements": "", "plus_one_allowed": false, "plus_one_attending": false, "table_number": "3", "seat_number": "14" }
+      ]
+    }
+  ]
+}

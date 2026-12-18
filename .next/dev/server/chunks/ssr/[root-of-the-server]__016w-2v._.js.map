@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 10, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/DELL/Desktop/wedding_invitation/app/invite/page.tsx"],"sourcesContent":["import InvitationExperience from \"@/components/invitation-experience\";\nexport const dynamic = \"force-dynamic\";\nexport default async function InvitePage({ searchParams }: { searchParams: Promise<{ code?: string }> }) { const { code = \"\" } = await searchParams; return <InvitationExperience passcode={code} />; }\n"],"names":["dynamic","InvitePage","searchParams","code","InvitationExperience","passcode"],"mappings":";;;;;;;;;;;;;;AACO,MAAMA,UAAU;AACR,eAAeC,WAAW,EAAEC,YAAY,EAAgD;IAAI,MAAM,EAAEC,OAAO,EAAE,EAAE,GAAG,MAAMD;IAAc,qBAAO,8OAACE;QAAqBC,UAAUF;;;;;;AAAU"}}]
+}

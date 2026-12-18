@@ -1,0 +1,8 @@
+{
+  "/admin/page": "app/admin/page.js",
+  "/api/admin/households/route": "app/api/admin/households/route.js",
+  "/api/gate/verify/route": "app/api/gate/verify/route.js",
+  "/api/memory/photos/route": "app/api/memory/photos/route.js",
+  "/invite/page": "app/invite/page.js",
+  "/page": "app/page.js"
+}

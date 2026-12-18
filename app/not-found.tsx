@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main className="grid min-h-screen place-items-center bg-cream p-6 text-center"><div><h1 className="font-serif text-4xl text-wine">Invitation not found</h1><p className="mt-3 text-stone-600">Please check your invitation link or passcode.</p><Link className="mt-7 inline-block text-wine underline" href="/">Return home</Link></div></main>; }

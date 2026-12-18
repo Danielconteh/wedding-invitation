@@ -1,0 +1,18 @@
+1:"$Sreact.fragment"
+2:I[39756,["/_next/static/chunks/0h2qsuyze9ds1.js"],"default"]
+3:I[37457,["/_next/static/chunks/0h2qsuyze9ds1.js"],"default"]
+4:I[22016,["/_next/static/chunks/0h2qsuyze9ds1.js","/_next/static/chunks/22i43cg4l4-dq.js"],""]
+5:I[5948,["/_next/static/chunks/0h2qsuyze9ds1.js","/_next/static/chunks/3gn1852kf0kut.js"],"default"]
+6:I[3793,["/_next/static/chunks/0h2qsuyze9ds1.js","/_next/static/chunks/3gn1852kf0kut.js"],"default"]
+7:I[97367,["/_next/static/chunks/0h2qsuyze9ds1.js"],"OutletBoundary"]
+8:"$Sreact.suspense"
+b:I[97367,["/_next/static/chunks/0h2qsuyze9ds1.js"],"ViewportBoundary"]
+d:I[97367,["/_next/static/chunks/0h2qsuyze9ds1.js"],"MetadataBoundary"]
+f:I[68027,["/_next/static/chunks/0h2qsuyze9ds1.js"],"default",1]
+:HL["/_next/static/chunks/3ep1qsrdhav6b.css","style"]
+a:X
+0:{"P":null,"c":["","admin"],"q":"","i":false,"f":[[["",{"children":["admin",{"children":["__PAGE__",{},"$undefined","$undefined",4608]},"$undefined","$undefined",4608]},"$undefined","$undefined",4624],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ep1qsrdhav6b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/0h2qsuyze9ds1.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","main",null,{"className":"grid min-h-screen place-items-center bg-cream p-6 text-center","children":["$","div",null,{"children":[["$","h1",null,{"className":"font-serif text-4xl text-wine","children":"Invitation not found"}],["$","p",null,{"className":"mt-3 text-stone-600","children":"Please check your invitation link or passcode."}],["$","$L4",null,{"className":"mt-7 inline-block text-wine underline","href":"/","children":"Return home"}]]}]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[["$","div",null,{"children":[["$","$L5",null,{}],["$","div",null,{"className":"mx-auto max-w-6xl px-4 pb-12","children":["$","$L6",null,{}]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/3gn1852kf0kut.js","async":true,"nonce":"$undefined"}]],["$","$L7",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@9"}]}]]}],{},null,false,null]},null,false,"$a"]},null,false,null],["$","$1","h",{"children":[null,["$","$Lb",null,{"children":"$Lc"}],["$","div",null,{"hidden":true,"children":["$","$Ld",null,{"children":["$","$8",null,{"name":"Next.Metadata","children":"$Le"}]}]}],null]}],false]],"m":"$undefined","G":["$f",[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3ep1qsrdhav6b.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"h":null,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"CTQwPurP0zSVnwIjrIw0M"}
+a:C
+c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+9:null
+e:[["$","title","0",{"children":"A Celebration of Love"}],["$","meta","1",{"name":"description","content":"Wedding invitation"}]]

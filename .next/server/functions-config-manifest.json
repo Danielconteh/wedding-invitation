@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/admin/households": {},
+    "/api/admin/households/[code]": {},
+    "/api/gate/check-in": {},
+    "/api/gate/verify": {},
+    "/api/households/[code]": {},
+    "/api/memory/moderate": {},
+    "/api/memory/photos": {}
+  }
+}
