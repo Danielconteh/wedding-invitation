@@ -67,7 +67,7 @@ function AdminDashboard() {
         const url = inviteUrl(code);
         const household = households.find((h)=>h.passcode === code);
         const name = household?.household_name ?? "guest";
-        const text = `You're invited to Isata & Daniel's wedding! Open your personal invitation: ${url}`;
+        const text = `You're invited to Daniel & Isata's wedding! Open your personal invitation: ${url}`;
         if (method === "whatsapp") {
             const phone = (household?.phone ?? "").replace(/[^0-9]/g, "");
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");

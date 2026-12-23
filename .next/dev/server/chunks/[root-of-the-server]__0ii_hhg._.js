@@ -220,7 +220,7 @@ async function saveRsvp(code, guests) {
             ...current,
             attending: Boolean(update.attending),
             dietary_requirements: String(update.dietary_requirements ?? "").trim().slice(0, 300),
-            plus_one_attending: Boolean(update.plus_one_attending)
+            plus_one_attending: current.plus_one_allowed && Boolean(update.plus_one_attending)
         };
     });
     household.rsvp_status = household.guests.some((guest)=>guest.attending) ? "attending" : "declined";

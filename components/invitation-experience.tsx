@@ -2,7 +2,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { QRCodeSVG } from "qrcode.react";
-import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FormEvent, MouseEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import CelebrationDetails from "@/components/celebration-details";
 import MemoryWall from "@/components/memory-wall";
 import MusicPlayer from "@/components/music-player";
@@ -24,22 +24,23 @@ function WeddingFloral({ className = "" }: { className?: string }) {
 export default function InvitationExperience({ passcode }: Props) {
   const [household, setHousehold] = useState<Household | null>(null);
   const [opened, setOpened] = useState(false), [showRsvp, setShowRsvp] = useState(false), [saved, setSaved] = useState(false), [saving, setSaving] = useState(false), [error, setError] = useState("");
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
+  const [downloadError, setDownloadError] = useState("");
   const [attendance, setAttendance] = useState<Record<string, boolean>>({});
   const [plusOnes, setPlusOnes] = useState<Record<string, boolean>>({});
-  const envelope = useRef<HTMLDivElement>(null), flap = useRef<HTMLDivElement>(null), seal = useRef<HTMLButtonElement>(null), letter = useRef<HTMLDivElement>(null), leftHalf = useRef<HTMLDivElement>(null), rightHalf = useRef<HTMLDivElement>(null), sparkle = useRef<HTMLDivElement>(null), frontFloral = useRef<HTMLImageElement>(null), openTimeline = useRef<gsap.core.Timeline | null>(null);
+  const envelope = useRef<HTMLDivElement>(null), flap = useRef<HTMLDivElement>(null), letter = useRef<HTMLDivElement>(null), leftHalf = useRef<HTMLDivElement>(null), rightHalf = useRef<HTMLDivElement>(null), sparkle = useRef<HTMLDivElement>(null), frontFloral = useRef<HTMLImageElement>(null), openTimeline = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => { let live = true; fetch(`/api/gate/verify?code=${encodeURIComponent(passcode)}`).then(async response => ({ response, data: await response.json() })).then(({ response, data }) => { if (!response.ok) throw new Error(data.error); if (live) setHousehold(data.household); }).catch(() => live && setError("This invitation could not be found. Please check the link you received.")); return () => { live = false; }; }, [passcode]);
 
   useLayoutEffect(() => {
-    if (!household || !envelope.current || !flap.current || !seal.current || !letter.current || !leftHalf.current || !rightHalf.current || !frontFloral.current) return;
+    if (!household || !envelope.current || !flap.current || !letter.current || !leftHalf.current || !rightHalf.current || !frontFloral.current) return;
     const context = gsap.context(() => {
       gsap.set(letter.current, { y: -35, scale: .97, opacity: 0 });
-      gsap.set(seal.current, { scale: 1, opacity: 1, rotate: 0 });
+      gsap.set(flap.current, { rotateX: 0, opacity: 1 });
       gsap.set(frontFloral.current, { opacity: 1 });
       const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.inOut" } });
-      tl.to(seal.current, { scale: 0, opacity: 0, rotate: 35, duration: 0.35, ease: "power2.in" })
-        .fromTo(sparkle.current, { scale: 0, opacity: 1 }, { scale: 2.5, opacity: 0, duration: 0.6, ease: "power2.out" }, "-=0.1")
-        .to(flap.current, { scaleY: 0, opacity: 0, duration: 0.65, transformOrigin: "top center", ease: "power3.in" }, "-=0.2")
+      tl.fromTo(sparkle.current, { scale: 0, opacity: 1 }, { scale: 2.5, opacity: 0, duration: 0.6, ease: "power2.out" })
+        .to(flap.current, { rotateX: 180, opacity: 0, duration: 0.65, transformOrigin: "top center", ease: "power3.in" }, "-=0.2")
         .to(leftHalf.current, { x: -220, y: 55, rotate: -6, opacity: 0, duration: 0.8 }, "-=0.2")
         .to(rightHalf.current, { x: 220, y: 55, rotate: 6, opacity: 0, duration: 0.8 }, "<")
         .to(frontFloral.current, { opacity: 0, duration: 0.45 }, "<")
@@ -63,7 +64,87 @@ export default function InvitationExperience({ passcode }: Props) {
     setOpened(current => !current);
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) { if (!household) return; event.preventDefault(); setSaving(true); setError(""); const form = new FormData(event.currentTarget); const guests = household.guests.map(guest => ({ ...guest, attending: attendance[guest.id] ?? guest.attending, plus_one_attending: plusOnes[guest.id] ?? guest.plus_one_attending, dietary_requirements: String(form.get(`diet-${guest.id}`) ?? "") })); try { const response = await fetch(`/api/households/${household.passcode}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ guests }) }); const updated = await response.json(); if (!response.ok) throw new Error(updated.error); setHousehold(updated); setSaved(true); } catch (cause) { setError(cause instanceof Error ? cause.message : "Unable to save your RSVP."); } finally { setSaving(false); } }
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!household || saving) return;
+    setSaving(true);
+    setError("");
+    const form = new FormData(event.currentTarget);
+    const guests = household.guests.map(guest => ({
+      ...guest,
+      attending: attendance[guest.id] ?? guest.attending,
+      plus_one_attending: plusOnes[guest.id] ?? guest.plus_one_attending,
+      dietary_requirements: String(form.get(`diet-${guest.id}`) ?? ""),
+    }));
+    try {
+      const response = await fetch(`/api/households/${household.passcode}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ guests }),
+      });
+      const result: unknown = await response.json();
+      if (!response.ok) {
+        const message = typeof result === "object" && result !== null && "error" in result && typeof result.error === "string"
+          ? result.error
+          : "Unable to save your RSVP.";
+        throw new Error(message);
+      }
+      if (typeof result !== "object" || result === null || !("guests" in result) || !Array.isArray(result.guests)) {
+        throw new Error("The RSVP response was incomplete. Please try again.");
+      }
+      setHousehold(result as Household);
+      setSaved(true);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to save your RSVP.");
+    } finally {
+      setSaving(false);
+    }
+  }
+  async function downloadInvitation(event: MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    if (downloadingPdf) return;
+    setDownloadingPdf(true);
+    setDownloadError("");
+    let downloadUrl: string | null = null;
+    try {
+      const response = await fetch(`/api/invitation/pdf?code=${encodeURIComponent(household.passcode)}`);
+      if (!response.ok) {
+        const contentType = response.headers.get("content-type") ?? "";
+        let message = "Unable to download the invitation PDF.";
+        if (contentType.includes("application/json")) {
+          const result: unknown = await response.json();
+          if (typeof result === "object" && result !== null && "error" in result && typeof result.error === "string") {
+            message = result.error;
+          }
+        }
+        throw new Error(message);
+      }
+      if (!(response.headers.get("content-type") ?? "").includes("application/pdf")) {
+        throw new Error("The invitation download did not return a PDF file.");
+      }
+
+      const pdf = await response.blob();
+      if (!pdf.size) throw new Error("The invitation PDF is empty. Please try again.");
+      const objectUrl = URL.createObjectURL(pdf);
+      downloadUrl = objectUrl;
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = "Daniel-and-Isata-Wedding-Invitation.pdf";
+      document.body.appendChild(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+      }
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+      downloadUrl = null;
+    } catch (cause) {
+      setDownloadError(cause instanceof Error ? cause.message : "Unable to download the invitation PDF.");
+    } finally {
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+      setDownloadingPdf(false);
+    }
+  }
   if (!household) return <main className="invitation-frame grid min-h-[100svh] place-items-center bg-[#21150f] px-6 text-center text-[#f7f1e7]"><div role={error ? "alert" : "status"} aria-label={error ? undefined : "Loading invitation"}>{error ? <p className="font-serif text-xl italic">{error}</p> : <span aria-hidden="true" className="block h-10 w-10 animate-spin rounded-full border-2 border-[#c96b3c]/30 border-t-[#c96b3c]" />}</div></main>;
   const selected = household.guests.filter(g => attendance[g.id] ?? g.attending).length;
   const qrPayload = JSON.stringify({ type: "wedding-gate-pass", passcode: household.passcode });
@@ -80,11 +161,16 @@ export default function InvitationExperience({ passcode }: Props) {
             Together with their families
           </motion.p>
           <motion.h1 initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .2 }} className="mt-6 font-serif text-5xl font-light italic tracking-tight text-[#f5efe6] sm:text-6xl">
-            Isata <span className="mx-2 text-3xl text-[#c96b3c] sm:text-4xl">&</span> Daniel
+            Daniel <span className="mx-2 text-3xl text-[#c96b3c] sm:text-4xl">&</span> Isata
           </motion.h1>
           <motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1, delay: .4 }} className="mx-auto mt-7 flex items-center justify-center gap-4">
             <span className="h-px w-20 bg-gradient-to-r from-transparent via-[#c96b3c] to-transparent" />
-            <motion.span animate={{ rotate: [0, 180, 360] }} transition={{ duration: 8, repeat: Infinity, ease: "linear" }} className="text-[#c96b3c] text-lg">✦</motion.span>
+            <motion.span
+              aria-hidden="true"
+              animate={{ rotate: [0, 180, 360] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              className="text-lg text-[#c96b3c]"
+            >✦</motion.span>
             <span className="h-px w-20 bg-gradient-to-r from-transparent via-[#c96b3c] to-transparent" />
           </motion.div>
           <motion.div
@@ -135,29 +221,51 @@ export default function InvitationExperience({ passcode }: Props) {
               {/* Decorative border */}
               <div className="pointer-events-none absolute inset-0 m-2 rounded-md border border-[#c96b3c]/40 sm:m-3" />
               <div className="pointer-events-none absolute inset-0 m-3 rounded-md border border-[#c96b3c]/20 sm:m-4" />
-              {/* Corner florals */}
-
               <WeddingFloral className="absolute inset-y-0 left-0 z-0 h-full w-16 object-cover object-left [clip-path:ellipse(100%_58%_at_0%_50%)] sm:w-20" />
               <div className="pointer-events-none absolute inset-y-3 left-16 z-0 border-r border-[#c96b3c]/25 sm:left-20" />
               <div className="relative z-10 ml-16 px-3 py-8 text-center sm:ml-20 sm:px-6 sm:py-10">
-                <p className="text-[9px] font-semibold uppercase tracking-[.24em] text-[#9a5232] sm:text-[10px] sm:tracking-[.35em]">
-                  Together with their families
-                </p>
                 <div className="mt-5 space-y-0.5 text-[#3b271c]">
                   <p className="invitation-script break-words text-[1.65rem] leading-tight sm:text-3xl">{weddingNames[0]}</p>
                   <p className="invitation-script text-2xl leading-tight sm:text-3xl">&</p>
                   <p className="invitation-script break-words text-[1.65rem] leading-tight sm:text-3xl">{weddingNames[2]}</p>
                 </div>
-                <p className="invitation-readable mx-auto mt-5 max-w-[17rem] text-xs leading-5 text-[#765948] sm:text-sm">
-                  Joyfully invite you to share in the celebration of their wedding.
+                <p className="invitation-readable mx-auto mt-3 max-w-[18rem] text-[11px] leading-5 text-[#765948] sm:text-xs">
+                  Request the pleasure of your company to celebrate their wedding
                 </p>
-                <div className="mx-auto mt-5 max-w-[17rem] rounded-full border border-[#c96b3c]/60 bg-[#f8f0e5] px-3 py-2.5 text-[#3b271c] shadow-sm">
-                  <p className="invitation-readable text-[10px] font-semibold sm:text-xs">Saturday, April 24, 2027</p>
+                <div className="invitation-readable mx-auto mt-5 w-full max-w-[20rem] border-y border-[#c96b3c]/35 px-1 py-3 text-[#765948]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#9a5232]">April</p>
+                  <div className="mt-2 grid grid-cols-[1fr_auto_1.15fr] items-center gap-2">
+                    <p className="text-[9px] font-semibold uppercase tracking-[.1em] sm:text-[10px]">Saturday</p>
+                    <div className="border-x border-[#9a5232]/70 px-3 py-1">
+                      <p className="text-[2.4rem] leading-none text-[#765948] sm:text-5xl">24</p>
+                    </div>
+                    <p className="text-[9px] font-semibold uppercase tracking-[.08em] sm:text-[10px]">At 12:30 PM</p>
+                  </div>
+                  <p className="mt-2 text-xl leading-none text-[#765948]">2027</p>
                 </div>
-                <div className="invitation-readable mt-5 space-y-1 text-[11px] leading-5 text-[#3b271c] sm:text-xs">
-                  <p><span className="font-semibold uppercase tracking-[.12em]">Ceremony</span> · 12:30pm</p>
-                  <p>10 Lunar Street, Kissy</p>
-                  <p>Kingdom Hall of Jehovah's Witnesses, Freetown</p>
+                <div className="invitation-readable mx-auto mt-5 max-w-[20rem] space-y-4 text-center">
+                  <div className="space-y-1.5">
+                    <p className="text-[9px] font-bold uppercase tracking-[.08em] text-[#9a6a22] sm:text-[10px]">
+                      Wedding Ceremony · 12:30 PM
+                    </p>
+                    <p className="text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]">
+                      Kingdom Hall of Jehovah&apos;s Witnesses
+                    </p>
+                    <p className="text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]">
+                      10 Lunar Street, Kissy, Freetown
+                    </p>
+                  </div>
+                  <div className="space-y-1.5 border-t border-[#c96b3c]/25 pt-3">
+                    <p className="text-[9px] font-bold uppercase tracking-[.08em] text-[#9a6a22] sm:text-[10px]">
+                      Wedding Dinner · 5:00 PM
+                    </p>
+                    <p className="text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]">
+                      20/20 Entertainment Hall, Approved School Road
+                    </p>
+                    <p className="text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]">
+                      Portee, Freetown, Western Area
+                    </p>
+                  </div>
                 </div>
                 <motion.button
                   initial={{ opacity: 0, y: 10 }}
@@ -210,15 +318,21 @@ export default function InvitationExperience({ passcode }: Props) {
             </div>
 
             {/* Wax seal */}
-              <motion.button
-                ref={seal}
-                aria-label={opened ? "Close invitation" : "Open invitation"}
-                aria-expanded={opened}
-                className="absolute left-1/2 top-[13.5rem] z-30 -translate-x-1/2"
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: .9 }}
-                onClick={event => { event.stopPropagation(); toggleEnvelope(); }}
+            <div className="pointer-events-none absolute inset-0 z-30 grid place-items-center">
+              <motion.div
+                aria-hidden={opened}
+                animate={{ opacity: opened ? 0 : 1, scale: opened ? 0 : 1 }}
+                transition={{ duration: .3, ease: "easeIn" }}
+                className="pointer-events-auto"
               >
+              <button
+                  aria-label={opened ? "Close invitation" : "Open invitation"}
+                  aria-expanded={opened}
+                  disabled={opened}
+                  tabIndex={opened ? -1 : 0}
+                  className="block"
+                  onClick={event => { event.stopPropagation(); toggleEnvelope(); }}
+                >
                 <span className="relative grid h-20 w-20 place-items-center">
                   <span className="absolute inset-0 rounded-full bg-[#c96b3c] p-1 shadow-[0_0_30px_rgba(201,107,60,.3)]">
                     <span className="absolute inset-1 rounded-full bg-[radial-gradient(circle_at_35%_30%,#bc5d35_0%,#783b25_70%,#4b281d_100%)] ring-1 ring-[#c96b3c]/60" />
@@ -226,7 +340,9 @@ export default function InvitationExperience({ passcode }: Props) {
                   <motion.span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,.35),transparent_60%)]" />
                   <span className="relative z-10 font-serif text-2xl italic text-[#f8e9d8]">I<span className="text-base not-italic">&</span>D</span>
                 </span>
-              </motion.button>
+              </button>
+              </motion.div>
+            </div>
           </motion.div>
 
           {/* Hint text */}
@@ -258,7 +374,7 @@ export default function InvitationExperience({ passcode }: Props) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 24 }}
               onClick={event => event.stopPropagation()}
-              className="relative mx-auto max-w-xl border border-[#c96b3c]/30 bg-[#f8f0e5] p-6 shadow-2xl sm:p-10"
+              className="relative mx-auto w-full max-w-[28rem] min-w-0 border border-[#c96b3c]/30 bg-[#f8f0e5] p-4 shadow-2xl sm:p-8"
             >
               <button
                 className="absolute right-4 top-4 text-2xl text-[#765948] hover:text-[#3b271c]"
@@ -327,13 +443,17 @@ export default function InvitationExperience({ passcode }: Props) {
                   <p className="mt-5 text-[10px] font-semibold uppercase tracking-[.32em] text-[#c96b3c]">Gate pass code</p>
                   <p className="mt-2 font-mono text-2xl tracking-[.22em] text-[#3b271c]">{household.passcode}</p>
                   <p className="mt-4 text-xs text-[#765948]">Please show this code at the entrance.</p>
-                  <a
-                    href="/api/invitation/pdf"
-                    download="Daniel-and-Isata-Wedding-Invitation.pdf"
-                    className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#c96b3c] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.2em] text-[#21150f] transition hover:bg-[#ac542d]"
+                  <button
+                    type="button"
+                    onClick={downloadInvitation}
+                    disabled={downloadingPdf}
+                    aria-busy={downloadingPdf}
+                    className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#c96b3c] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.2em] text-[#21150f] transition hover:bg-[#ac542d] disabled:cursor-wait disabled:opacity-70"
                   >
-                    Download invitation PDF
-                  </a>
+                    {downloadingPdf && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-[#21150f]/30 border-t-[#21150f]" />}
+                    {downloadingPdf ? "Preparing invitation…" : "Download invitation PDF"}
+                  </button>
+                  {downloadError && <p role="alert" className="mt-2 text-sm text-[#bc5d35]">{downloadError}</p>}
                   <p className="mt-2 text-xs text-[#765948]">Includes the invitation and wedding program.</p>
                 </motion.div>
               )}

@@ -56,7 +56,7 @@ export async function saveRsvp(code: string, guests: Household["guests"]) {
   if (!household) return null;
   const allowed = new Set(household.guests.map((guest) => guest.id));
   if (guests.length !== household.guests.length || guests.some((guest) => !allowed.has(guest.id))) throw new Error("Invalid guest list");
-  household.guests = household.guests.map((current) => { const update = guests.find((guest) => guest.id === current.id)!; return { ...current, attending: Boolean(update.attending), dietary_requirements: String(update.dietary_requirements ?? "").trim().slice(0, 300), plus_one_attending: Boolean(update.plus_one_attending) }; });
+  household.guests = household.guests.map((current) => { const update = guests.find((guest) => guest.id === current.id)!; return { ...current, attending: Boolean(update.attending), dietary_requirements: String(update.dietary_requirements ?? "").trim().slice(0, 300), plus_one_attending: current.plus_one_allowed && Boolean(update.plus_one_attending) }; });
   household.rsvp_status = household.guests.some((guest) => guest.attending) ? "attending" : "declined";
   await writeStore(store); return household;
 }

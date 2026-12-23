@@ -109,20 +109,20 @@ const schedule = [
         label: "Wedding ceremony",
         venue: "Kingdom Hall of Jehovah's Witnesses",
         address: "10 Lunar Street, Kissy, Freetown",
-        text: "Join us as Isata and Daniel exchange their vows."
+        text: "Join us as Daniel and Isata exchange their vows."
     },
     {
         time: "5:00 PM",
         label: "Wedding dinner",
         venue: "20/20 Entertainment Hall",
         address: "Approved School Road, Portee, Freetown, Western Area",
-        text: "Join us for dinner as we celebrate Isata and Daniel."
+        text: "Join us for dinner as we celebrate Daniel and Isata."
     }
 ];
 const videos = [
     {
         id: "Scxs7L0vhZ4",
-        title: "Isata and Daniel's engagement film"
+        title: "Daniel and Isata's engagement film"
     }
 ];
 const tabs = [
@@ -278,7 +278,7 @@ function CelebrationDetails() {
                         className: "relative mt-8 w-full",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                             src: "/images/wedding-couple-transparent.png",
-                            alt: "Illustration of Isata and Daniel together",
+                            alt: "Illustration of Daniel and Isata together",
                             className: "aspect-[1.45/1] w-full object-contain sm:aspect-[1.8/1]"
                         }, void 0, false, {
                             fileName: "[project]/components/celebration-details.tsx",
@@ -1187,9 +1187,11 @@ function WeddingFloral({ className = "" }) {
 function InvitationExperience({ passcode }) {
     const [household, setHousehold] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [opened, setOpened] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false), [showRsvp, setShowRsvp] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false), [saved, setSaved] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false), [saving, setSaving] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false), [error, setError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("");
+    const [downloadingPdf, setDownloadingPdf] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [downloadError, setDownloadError] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])("");
     const [attendance, setAttendance] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])({});
     const [plusOnes, setPlusOnes] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])({});
-    const envelope = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), flap = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), seal = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), letter = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), leftHalf = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), rightHalf = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), sparkle = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), frontFloral = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), openTimeline = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const envelope = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), flap = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), letter = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), leftHalf = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), rightHalf = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), sparkle = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), frontFloral = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null), openTimeline = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRef"])(null);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         let live = true;
         fetch(`/api/gate/verify?code=${encodeURIComponent(passcode)}`).then(async (response)=>({
@@ -1206,17 +1208,16 @@ function InvitationExperience({ passcode }) {
         passcode
     ]);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useLayoutEffect"])(()=>{
-        if (!household || !envelope.current || !flap.current || !seal.current || !letter.current || !leftHalf.current || !rightHalf.current || !frontFloral.current) return;
+        if (!household || !envelope.current || !flap.current || !letter.current || !leftHalf.current || !rightHalf.current || !frontFloral.current) return;
         const context = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].context(()=>{
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].set(letter.current, {
                 y: -35,
                 scale: .97,
                 opacity: 0
             });
-            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].set(seal.current, {
-                scale: 1,
-                opacity: 1,
-                rotate: 0
+            __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].set(flap.current, {
+                rotateX: 0,
+                opacity: 1
             });
             __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$gsap$2f$index$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["default"].set(frontFloral.current, {
                 opacity: 1
@@ -1227,13 +1228,7 @@ function InvitationExperience({ passcode }) {
                     ease: "power3.inOut"
                 }
             });
-            tl.to(seal.current, {
-                scale: 0,
-                opacity: 0,
-                rotate: 35,
-                duration: 0.35,
-                ease: "power2.in"
-            }).fromTo(sparkle.current, {
+            tl.fromTo(sparkle.current, {
                 scale: 0,
                 opacity: 1
             }, {
@@ -1241,8 +1236,8 @@ function InvitationExperience({ passcode }) {
                 opacity: 0,
                 duration: 0.6,
                 ease: "power2.out"
-            }, "-=0.1").to(flap.current, {
-                scaleY: 0,
+            }).to(flap.current, {
+                rotateX: 180,
                 opacity: 0,
                 duration: 0.65,
                 transformOrigin: "top center",
@@ -1288,8 +1283,8 @@ function InvitationExperience({ passcode }) {
         setOpened((current)=>!current);
     }
     async function submit(event) {
-        if (!household) return;
         event.preventDefault();
+        if (!household || saving) return;
         setSaving(true);
         setError("");
         const form = new FormData(event.currentTarget);
@@ -1309,14 +1304,64 @@ function InvitationExperience({ passcode }) {
                     guests
                 })
             });
-            const updated = await response.json();
-            if (!response.ok) throw new Error(updated.error);
-            setHousehold(updated);
+            const result = await response.json();
+            if (!response.ok) {
+                const message = typeof result === "object" && result !== null && "error" in result && typeof result.error === "string" ? result.error : "Unable to save your RSVP.";
+                throw new Error(message);
+            }
+            if (typeof result !== "object" || result === null || !("guests" in result) || !Array.isArray(result.guests)) {
+                throw new Error("The RSVP response was incomplete. Please try again.");
+            }
+            setHousehold(result);
             setSaved(true);
         } catch (cause) {
             setError(cause instanceof Error ? cause.message : "Unable to save your RSVP.");
         } finally{
             setSaving(false);
+        }
+    }
+    async function downloadInvitation(event) {
+        event.preventDefault();
+        if (downloadingPdf) return;
+        setDownloadingPdf(true);
+        setDownloadError("");
+        let downloadUrl = null;
+        try {
+            const response = await fetch(`/api/invitation/pdf?code=${encodeURIComponent(household.passcode)}`);
+            if (!response.ok) {
+                const contentType = response.headers.get("content-type") ?? "";
+                let message = "Unable to download the invitation PDF.";
+                if (contentType.includes("application/json")) {
+                    const result = await response.json();
+                    if (typeof result === "object" && result !== null && "error" in result && typeof result.error === "string") {
+                        message = result.error;
+                    }
+                }
+                throw new Error(message);
+            }
+            if (!(response.headers.get("content-type") ?? "").includes("application/pdf")) {
+                throw new Error("The invitation download did not return a PDF file.");
+            }
+            const pdf = await response.blob();
+            if (!pdf.size) throw new Error("The invitation PDF is empty. Please try again.");
+            const objectUrl = URL.createObjectURL(pdf);
+            downloadUrl = objectUrl;
+            const link = document.createElement("a");
+            link.href = objectUrl;
+            link.download = "Daniel-and-Isata-Wedding-Invitation.pdf";
+            document.body.appendChild(link);
+            try {
+                link.click();
+            } finally{
+                link.remove();
+            }
+            window.setTimeout(()=>URL.revokeObjectURL(objectUrl), 60_000);
+            downloadUrl = null;
+        } catch (cause) {
+            setDownloadError(cause instanceof Error ? cause.message : "Unable to download the invitation PDF.");
+        } finally{
+            if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+            setDownloadingPdf(false);
         }
     }
     if (!household) return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
@@ -1329,24 +1374,24 @@ function InvitationExperience({ passcode }) {
                 children: error
             }, void 0, false, {
                 fileName: "[project]/components/invitation-experience.tsx",
-                lineNumber: 67,
+                lineNumber: 148,
                 columnNumber: 247
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                 "aria-hidden": "true",
                 className: "block h-10 w-10 animate-spin rounded-full border-2 border-[#c96b3c]/30 border-t-[#c96b3c]"
             }, void 0, false, {
                 fileName: "[project]/components/invitation-experience.tsx",
-                lineNumber: 67,
+                lineNumber: 148,
                 columnNumber: 302
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/invitation-experience.tsx",
-            lineNumber: 67,
+            lineNumber: 148,
             columnNumber: 145
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/invitation-experience.tsx",
-        lineNumber: 67,
+        lineNumber: 148,
         columnNumber: 26
     }, this);
     const selected = household.guests.filter((g)=>attendance[g.id] ?? g.attending).length;
@@ -1361,14 +1406,14 @@ function InvitationExperience({ passcode }) {
                 className: "pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(201,107,60,.12),transparent_50%),radial-gradient(circle_at_80%_80%,rgba(201,107,60,.08),transparent_50%)]"
             }, void 0, false, {
                 fileName: "[project]/components/invitation-experience.tsx",
-                lineNumber: 73,
+                lineNumber: 154,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "pointer-events-none absolute inset-0 opacity-[.3] [background-image:radial-gradient(rgba(201,107,60,.15)_.6px,transparent_.6px)] [background-size:12px_12px]"
             }, void 0, false, {
                 fileName: "[project]/components/invitation-experience.tsx",
-                lineNumber: 74,
+                lineNumber: 155,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1405,7 +1450,7 @@ function InvitationExperience({ passcode }) {
                                 children: "Together with their families"
                             }, void 0, false, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 79,
+                                lineNumber: 160,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].h1, {
@@ -1423,20 +1468,20 @@ function InvitationExperience({ passcode }) {
                                 },
                                 className: "mt-6 font-serif text-5xl font-light italic tracking-tight text-[#f5efe6] sm:text-6xl",
                                 children: [
-                                    "Isata ",
+                                    "Daniel ",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: "mx-2 text-3xl text-[#c96b3c] sm:text-4xl",
                                         children: "&"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 83,
-                                        columnNumber: 19
+                                        lineNumber: 164,
+                                        columnNumber: 20
                                     }, this),
-                                    " Daniel"
+                                    " Isata"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 82,
+                                lineNumber: 163,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1456,10 +1501,11 @@ function InvitationExperience({ passcode }) {
                                         className: "h-px w-20 bg-gradient-to-r from-transparent via-[#c96b3c] to-transparent"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 86,
+                                        lineNumber: 167,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].span, {
+                                        "aria-hidden": "true",
                                         animate: {
                                             rotate: [
                                                 0,
@@ -1472,24 +1518,24 @@ function InvitationExperience({ passcode }) {
                                             repeat: Infinity,
                                             ease: "linear"
                                         },
-                                        className: "text-[#c96b3c] text-lg",
+                                        className: "text-lg text-[#c96b3c]",
                                         children: "✦"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 87,
+                                        lineNumber: 168,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: "h-px w-20 bg-gradient-to-r from-transparent via-[#c96b3c] to-transparent"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 88,
+                                        lineNumber: 174,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 85,
+                                lineNumber: 166,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -1511,7 +1557,7 @@ function InvitationExperience({ passcode }) {
                                         className: "pointer-events-none absolute inset-1.5 rounded-[50%] border border-[#c96b3c]/50"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 96,
+                                        lineNumber: 182,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1520,7 +1566,7 @@ function InvitationExperience({ passcode }) {
                                         children: "❀"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 97,
+                                        lineNumber: 183,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1529,7 +1575,7 @@ function InvitationExperience({ passcode }) {
                                         children: "❀"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 98,
+                                        lineNumber: 184,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1537,7 +1583,7 @@ function InvitationExperience({ passcode }) {
                                         children: "Date"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 99,
+                                        lineNumber: 185,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1545,7 +1591,7 @@ function InvitationExperience({ passcode }) {
                                         children: "April 24, 2027"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 100,
+                                        lineNumber: 186,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1553,19 +1599,19 @@ function InvitationExperience({ passcode }) {
                                         children: "Saturday"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 101,
+                                        lineNumber: 187,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 90,
+                                lineNumber: 176,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/invitation-experience.tsx",
-                        lineNumber: 78,
+                        lineNumber: 159,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -1594,7 +1640,7 @@ function InvitationExperience({ passcode }) {
                                         className: "absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(201,107,60,.12),transparent_70%)] blur-2xl"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 118,
+                                        lineNumber: 204,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1611,17 +1657,17 @@ function InvitationExperience({ passcode }) {
                                                     }
                                                 }, i, false, {
                                                     fileName: "[project]/components/invitation-experience.tsx",
-                                                    lineNumber: 124,
+                                                    lineNumber: 210,
                                                     columnNumber: 19
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/components/invitation-experience.tsx",
-                                            lineNumber: 122,
+                                            lineNumber: 208,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 121,
+                                        lineNumber: 207,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].article, {
@@ -1633,41 +1679,33 @@ function InvitationExperience({ passcode }) {
                                                 className: "pointer-events-none absolute inset-0 m-2 rounded-md border border-[#c96b3c]/40 sm:m-3"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 136,
+                                                lineNumber: 222,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pointer-events-none absolute inset-0 m-3 rounded-md border border-[#c96b3c]/20 sm:m-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 137,
+                                                lineNumber: 223,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(WeddingFloral, {
                                                 className: "absolute inset-y-0 left-0 z-0 h-full w-16 object-cover object-left [clip-path:ellipse(100%_58%_at_0%_50%)] sm:w-20"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 140,
+                                                lineNumber: 224,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "pointer-events-none absolute inset-y-3 left-16 z-0 border-r border-[#c96b3c]/25 sm:left-20"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 141,
+                                                lineNumber: 225,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "relative z-10 ml-16 px-3 py-8 text-center sm:ml-20 sm:px-6 sm:py-10",
                                                 children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "text-[9px] font-semibold uppercase tracking-[.24em] text-[#9a5232] sm:text-[10px] sm:tracking-[.35em]",
-                                                        children: "Together with their families"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 143,
-                                                        columnNumber: 17
-                                                    }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "mt-5 space-y-0.5 text-[#3b271c]",
                                                         children: [
@@ -1676,7 +1714,7 @@ function InvitationExperience({ passcode }) {
                                                                 children: weddingNames[0]
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                                lineNumber: 147,
+                                                                lineNumber: 228,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1684,7 +1722,7 @@ function InvitationExperience({ passcode }) {
                                                                 children: "&"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                                lineNumber: 148,
+                                                                lineNumber: 229,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1692,76 +1730,161 @@ function InvitationExperience({ passcode }) {
                                                                 children: weddingNames[2]
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                                lineNumber: 149,
+                                                                lineNumber: 230,
                                                                 columnNumber: 19
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 146,
+                                                        lineNumber: 227,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "invitation-readable mx-auto mt-5 max-w-[17rem] text-xs leading-5 text-[#765948] sm:text-sm",
-                                                        children: "Joyfully invite you to share in the celebration of their wedding."
+                                                        className: "invitation-readable mx-auto mt-3 max-w-[18rem] text-[11px] leading-5 text-[#765948] sm:text-xs",
+                                                        children: "Request the pleasure of your company to celebrate their wedding"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 151,
+                                                        lineNumber: 232,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "mx-auto mt-5 max-w-[17rem] rounded-full border border-[#c96b3c]/60 bg-[#f8f0e5] px-3 py-2.5 text-[#3b271c] shadow-sm",
-                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "invitation-readable text-[10px] font-semibold sm:text-xs",
-                                                            children: "Saturday, April 24, 2027"
-                                                        }, void 0, false, {
-                                                            fileName: "[project]/components/invitation-experience.tsx",
-                                                            lineNumber: 155,
-                                                            columnNumber: 19
-                                                        }, this)
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 154,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "invitation-readable mt-5 space-y-1 text-[11px] leading-5 text-[#3b271c] sm:text-xs",
+                                                        className: "invitation-readable mx-auto mt-5 w-full max-w-[20rem] border-y border-[#c96b3c]/35 px-1 py-3 text-[#765948]",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                className: "text-[11px] font-semibold uppercase tracking-[.2em] text-[#9a5232]",
+                                                                children: "April"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/invitation-experience.tsx",
+                                                                lineNumber: 236,
+                                                                columnNumber: 19
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "mt-2 grid grid-cols-[1fr_auto_1.15fr] items-center gap-2",
                                                                 children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "font-semibold uppercase tracking-[.12em]",
-                                                                        children: "Ceremony"
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                        className: "text-[9px] font-semibold uppercase tracking-[.1em] sm:text-[10px]",
+                                                                        children: "Saturday"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                                        lineNumber: 158,
-                                                                        columnNumber: 22
+                                                                        lineNumber: 238,
+                                                                        columnNumber: 21
                                                                     }, this),
-                                                                    " · 12:30pm"
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                        className: "border-x border-[#9a5232]/70 px-3 py-1",
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                            className: "text-[2.4rem] leading-none text-[#765948] sm:text-5xl",
+                                                                            children: "24"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/invitation-experience.tsx",
+                                                                            lineNumber: 240,
+                                                                            columnNumber: 23
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                                        lineNumber: 239,
+                                                                        columnNumber: 21
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                        className: "text-[9px] font-semibold uppercase tracking-[.08em] sm:text-[10px]",
+                                                                        children: "At 12:30 PM"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                                        lineNumber: 242,
+                                                                        columnNumber: 21
+                                                                    }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                                lineNumber: 158,
+                                                                lineNumber: 237,
                                                                 columnNumber: 19
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                children: "10 Lunar Street, Kissy"
+                                                                className: "mt-2 text-xl leading-none text-[#765948]",
+                                                                children: "2027"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                                lineNumber: 159,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                children: "Kingdom Hall of Jehovah's Witnesses, Freetown"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/invitation-experience.tsx",
-                                                                lineNumber: 160,
+                                                                lineNumber: 244,
                                                                 columnNumber: 19
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 157,
+                                                        lineNumber: 235,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "invitation-readable mx-auto mt-5 max-w-[20rem] space-y-4 text-center",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "space-y-1.5",
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                        className: "text-[9px] font-bold uppercase tracking-[.08em] text-[#9a6a22] sm:text-[10px]",
+                                                                        children: "Wedding Ceremony · 12:30 PM"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                                        lineNumber: 248,
+                                                                        columnNumber: 21
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                        className: "text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]",
+                                                                        children: "Kingdom Hall of Jehovah's Witnesses"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                                        lineNumber: 251,
+                                                                        columnNumber: 21
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                        className: "text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]",
+                                                                        children: "10 Lunar Street, Kissy, Freetown"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                                        lineNumber: 254,
+                                                                        columnNumber: 21
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/components/invitation-experience.tsx",
+                                                                lineNumber: 247,
+                                                                columnNumber: 19
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                                className: "space-y-1.5 border-t border-[#c96b3c]/25 pt-3",
+                                                                children: [
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                        className: "text-[9px] font-bold uppercase tracking-[.08em] text-[#9a6a22] sm:text-[10px]",
+                                                                        children: "Wedding Dinner · 5:00 PM"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                                        lineNumber: 259,
+                                                                        columnNumber: 21
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                        className: "text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]",
+                                                                        children: "20/20 Entertainment Hall, Approved School Road"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                                        lineNumber: 262,
+                                                                        columnNumber: 21
+                                                                    }, this),
+                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                        className: "text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]",
+                                                                        children: "Portee, Freetown, Western Area"
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                                        lineNumber: 265,
+                                                                        columnNumber: 21
+                                                                    }, this)
+                                                                ]
+                                                            }, void 0, true, {
+                                                                fileName: "[project]/components/invitation-experience.tsx",
+                                                                lineNumber: 258,
+                                                                columnNumber: 19
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/components/invitation-experience.tsx",
+                                                        lineNumber: 246,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].button, {
@@ -1785,19 +1908,19 @@ function InvitationExperience({ passcode }) {
                                                         children: "RSVP"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 162,
+                                                        lineNumber: 270,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 142,
+                                                lineNumber: 226,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 130,
+                                        lineNumber: 216,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1812,14 +1935,14 @@ function InvitationExperience({ passcode }) {
                                                         className: "absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,107,60,.08),transparent_70%)]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 179,
+                                                        lineNumber: 287,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "absolute inset-0 opacity-[.15] [background-image:repeating-linear-gradient(45deg,transparent,transparent_12px,rgba(201,107,60,.2)_12px,rgba(201,107,60,.2)_13px)]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 180,
+                                                        lineNumber: 288,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1828,7 +1951,7 @@ function InvitationExperience({ passcode }) {
                                                         children: "❀"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 181,
+                                                        lineNumber: 289,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1837,27 +1960,27 @@ function InvitationExperience({ passcode }) {
                                                         children: "❀"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 182,
+                                                        lineNumber: 290,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "absolute left-4 top-4 h-8 w-8 border-l-2 border-t-2 border-[#c96b3c]/50"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 183,
+                                                        lineNumber: 291,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "absolute bottom-4 left-4 h-8 w-8 border-b-2 border-l-2 border-[#c96b3c]/50"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 184,
+                                                        lineNumber: 292,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 178,
+                                                lineNumber: 286,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1869,14 +1992,14 @@ function InvitationExperience({ passcode }) {
                                                         className: "absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,107,60,.08),transparent_70%)]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 188,
+                                                        lineNumber: 296,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "absolute inset-0 opacity-[.15] [background-image:repeating-linear-gradient(45deg,transparent,transparent_12px,rgba(201,107,60,.2)_12px,rgba(201,107,60,.2)_13px)]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 189,
+                                                        lineNumber: 297,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1885,7 +2008,7 @@ function InvitationExperience({ passcode }) {
                                                         children: "❀"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 190,
+                                                        lineNumber: 298,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1894,33 +2017,33 @@ function InvitationExperience({ passcode }) {
                                                         children: "❀"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 191,
+                                                        lineNumber: 299,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "absolute right-4 top-4 h-8 w-8 border-r-2 border-t-2 border-[#c96b3c]/50"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 192,
+                                                        lineNumber: 300,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "absolute bottom-4 right-4 h-8 w-8 border-b-2 border-r-2 border-[#c96b3c]/50"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 193,
+                                                        lineNumber: 301,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 187,
+                                                lineNumber: 295,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 176,
+                                        lineNumber: 284,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -1931,7 +2054,7 @@ function InvitationExperience({ passcode }) {
                                         className: "absolute bottom-2 left-1/2 z-20 h-24 w-[92%] -translate-x-1/2 object-cover object-[center_68%] drop-shadow-[0_2px_8px_rgba(0,0,0,.35)]"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 197,
+                                        lineNumber: 305,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1943,102 +2066,120 @@ function InvitationExperience({ passcode }) {
                                                 className: "absolute inset-0 [clip-path:polygon(0_0,100%_0,50%_100%)] bg-[linear-gradient(180deg,#493024_0%,#2f1e15_60%,#21150f_100%)] [backface-visibility:hidden] border-t border-l border-r border-[#c96b3c]/30"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 207,
+                                                lineNumber: 315,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "absolute inset-0 [clip-path:polygon(0_0,100%_0,50%_100%)] bg-[linear-gradient(180deg,#563726_0%,#493024_100%)] [transform:rotateX(180deg)] [backface-visibility:hidden]"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 208,
+                                                lineNumber: 316,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "absolute left-1/2 top-[52%] z-10 h-px w-24 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#c96b3c]/40 to-transparent"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/invitation-experience.tsx",
-                                                lineNumber: 209,
+                                                lineNumber: 317,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 206,
+                                        lineNumber: 314,
                                         columnNumber: 13
                                     }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].button, {
-                                        ref: seal,
-                                        "aria-label": opened ? "Close invitation" : "Open invitation",
-                                        "aria-expanded": opened,
-                                        className: "absolute left-1/2 top-[13.5rem] z-30 -translate-x-1/2",
-                                        whileHover: {
-                                            scale: 1.1
-                                        },
-                                        whileTap: {
-                                            scale: .9
-                                        },
-                                        onClick: (event)=>{
-                                            event.stopPropagation();
-                                            toggleEnvelope();
-                                        },
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "relative grid h-20 w-20 place-items-center",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "absolute inset-0 rounded-full bg-[#c96b3c] p-1 shadow-[0_0_30px_rgba(201,107,60,.3)]",
-                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "absolute inset-1 rounded-full bg-[radial-gradient(circle_at_35%_30%,#bc5d35_0%,#783b25_70%,#4b281d_100%)] ring-1 ring-[#c96b3c]/60"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/invitation-experience.tsx",
-                                                        lineNumber: 224,
-                                                        columnNumber: 21
-                                                    }, this)
-                                                }, void 0, false, {
-                                                    fileName: "[project]/components/invitation-experience.tsx",
-                                                    lineNumber: 223,
-                                                    columnNumber: 19
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].span, {
-                                                    className: "absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,.35),transparent_60%)]"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/components/invitation-experience.tsx",
-                                                    lineNumber: 226,
-                                                    columnNumber: 19
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "relative z-10 font-serif text-2xl italic text-[#f8e9d8]",
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "pointer-events-none absolute inset-0 z-30 grid place-items-center",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
+                                            "aria-hidden": opened,
+                                            animate: {
+                                                opacity: opened ? 0 : 1,
+                                                scale: opened ? 0 : 1
+                                            },
+                                            transition: {
+                                                duration: .3,
+                                                ease: "easeIn"
+                                            },
+                                            className: "pointer-events-auto",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                "aria-label": opened ? "Close invitation" : "Open invitation",
+                                                "aria-expanded": opened,
+                                                disabled: opened,
+                                                tabIndex: opened ? -1 : 0,
+                                                className: "block",
+                                                onClick: (event)=>{
+                                                    event.stopPropagation();
+                                                    toggleEnvelope();
+                                                },
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "relative grid h-20 w-20 place-items-center",
                                                     children: [
-                                                        "I",
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "text-base not-italic",
-                                                            children: "&"
+                                                            className: "absolute inset-0 rounded-full bg-[#c96b3c] p-1 shadow-[0_0_30px_rgba(201,107,60,.3)]",
+                                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                className: "absolute inset-1 rounded-full bg-[radial-gradient(circle_at_35%_30%,#bc5d35_0%,#783b25_70%,#4b281d_100%)] ring-1 ring-[#c96b3c]/60"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/invitation-experience.tsx",
+                                                                lineNumber: 338,
+                                                                columnNumber: 21
+                                                            }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/invitation-experience.tsx",
-                                                            lineNumber: 227,
-                                                            columnNumber: 94
+                                                            lineNumber: 337,
+                                                            columnNumber: 19
                                                         }, this),
-                                                        "D"
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].span, {
+                                                            className: "absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,.35),transparent_60%)]"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/invitation-experience.tsx",
+                                                            lineNumber: 340,
+                                                            columnNumber: 19
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "relative z-10 font-serif text-2xl italic text-[#f8e9d8]",
+                                                            children: [
+                                                                "I",
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-base not-italic",
+                                                                    children: "&"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/invitation-experience.tsx",
+                                                                    lineNumber: 341,
+                                                                    columnNumber: 94
+                                                                }, this),
+                                                                "D"
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/invitation-experience.tsx",
+                                                            lineNumber: 341,
+                                                            columnNumber: 19
+                                                        }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/invitation-experience.tsx",
-                                                    lineNumber: 227,
-                                                    columnNumber: 19
+                                                    lineNumber: 336,
+                                                    columnNumber: 17
                                                 }, this)
-                                            ]
-                                        }, void 0, true, {
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/invitation-experience.tsx",
+                                                lineNumber: 328,
+                                                columnNumber: 15
+                                            }, this)
+                                        }, void 0, false, {
                                             fileName: "[project]/components/invitation-experience.tsx",
-                                            lineNumber: 222,
-                                            columnNumber: 17
+                                            lineNumber: 322,
+                                            columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 213,
-                                        columnNumber: 15
+                                        lineNumber: 321,
+                                        columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 107,
+                                lineNumber: 193,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2066,39 +2207,39 @@ function InvitationExperience({ passcode }) {
                                     children: opened ? "Tap to close the invitation" : "Tap the seal to open"
                                 }, void 0, false, {
                                     fileName: "[project]/components/invitation-experience.tsx",
-                                    lineNumber: 234,
+                                    lineNumber: 350,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 233,
+                                lineNumber: 349,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/invitation-experience.tsx",
-                        lineNumber: 106,
+                        lineNumber: 192,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$celebration$2d$details$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                         fileName: "[project]/components/invitation-experience.tsx",
-                        lineNumber: 240,
+                        lineNumber: 356,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$memory$2d$wall$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                         fileName: "[project]/components/invitation-experience.tsx",
-                        lineNumber: 241,
+                        lineNumber: 357,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/invitation-experience.tsx",
-                lineNumber: 76,
+                lineNumber: 157,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$music$2d$player$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                 fileName: "[project]/components/invitation-experience.tsx",
-                lineNumber: 245,
+                lineNumber: 361,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["AnimatePresence"], {
@@ -2130,7 +2271,7 @@ function InvitationExperience({ passcode }) {
                             y: 24
                         },
                         onClick: (event)=>event.stopPropagation(),
-                        className: "relative mx-auto max-w-xl border border-[#c96b3c]/30 bg-[#f8f0e5] p-6 shadow-2xl sm:p-10",
+                        className: "relative mx-auto w-full max-w-[28rem] min-w-0 border border-[#c96b3c]/30 bg-[#f8f0e5] p-4 shadow-2xl sm:p-8",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 className: "absolute right-4 top-4 text-2xl text-[#765948] hover:text-[#3b271c]",
@@ -2139,7 +2280,7 @@ function InvitationExperience({ passcode }) {
                                 children: "×"
                             }, void 0, false, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 263,
+                                lineNumber: 379,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2147,7 +2288,7 @@ function InvitationExperience({ passcode }) {
                                 children: saved ? "Your digital gate pass" : "Your response"
                             }, void 0, false, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 268,
+                                lineNumber: 384,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -2155,7 +2296,7 @@ function InvitationExperience({ passcode }) {
                                 children: saved ? "We cannot wait to welcome you" : "Kindly let us know"
                             }, void 0, false, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 271,
+                                lineNumber: 387,
                                 columnNumber: 15
                             }, this),
                             !saved && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2166,7 +2307,7 @@ function InvitationExperience({ passcode }) {
                                         children: selected
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 276,
+                                        lineNumber: 392,
                                         columnNumber: 19
                                     }, this),
                                     " of ",
@@ -2175,7 +2316,7 @@ function InvitationExperience({ passcode }) {
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 275,
+                                lineNumber: 391,
                                 columnNumber: 17
                             }, this),
                             !saved && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -2196,13 +2337,13 @@ function InvitationExperience({ passcode }) {
                                                                     children: "Child"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/invitation-experience.tsx",
-                                                                    lineNumber: 286,
+                                                                    lineNumber: 402,
                                                                     columnNumber: 46
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/invitation-experience.tsx",
-                                                            lineNumber: 284,
+                                                            lineNumber: 400,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2215,13 +2356,13 @@ function InvitationExperience({ passcode }) {
                                                             className: "h-5 w-5 accent-[#c96b3c]"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/invitation-experience.tsx",
-                                                            lineNumber: 288,
+                                                            lineNumber: 404,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/invitation-experience.tsx",
-                                                    lineNumber: 283,
+                                                    lineNumber: 399,
                                                     columnNumber: 23
                                                 }, this),
                                                 guest.plus_one_allowed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -2231,7 +2372,7 @@ function InvitationExperience({ passcode }) {
                                                             children: "Bringing a plus-one?"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/invitation-experience.tsx",
-                                                            lineNumber: 297,
+                                                            lineNumber: 413,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2244,13 +2385,13 @@ function InvitationExperience({ passcode }) {
                                                             className: "h-4 w-4 accent-[#c96b3c]"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/invitation-experience.tsx",
-                                                            lineNumber: 298,
+                                                            lineNumber: 414,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/invitation-experience.tsx",
-                                                    lineNumber: 296,
+                                                    lineNumber: 412,
                                                     columnNumber: 25
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2261,13 +2402,13 @@ function InvitationExperience({ passcode }) {
                                                     className: "mt-3 w-full border-b border-[#cdbda7] bg-transparent py-2 text-sm text-[#3b271c] outline-none placeholder:text-[#9b8d80] focus:border-[#c96b3c]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/invitation-experience.tsx",
-                                                    lineNumber: 306,
+                                                    lineNumber: 422,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, guest.id, true, {
                                             fileName: "[project]/components/invitation-experience.tsx",
-                                            lineNumber: 282,
+                                            lineNumber: 398,
                                             columnNumber: 21
                                         }, this)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2276,13 +2417,13 @@ function InvitationExperience({ passcode }) {
                                         children: saving ? "Saving…" : "Confirm attendance"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 315,
+                                        lineNumber: 431,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 280,
+                                lineNumber: 396,
                                 columnNumber: 17
                             }, this),
                             error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2290,7 +2431,7 @@ function InvitationExperience({ passcode }) {
                                 children: error
                             }, void 0, false, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 323,
+                                lineNumber: 439,
                                 columnNumber: 25
                             }, this),
                             saved && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["motion"].div, {
@@ -2312,7 +2453,7 @@ function InvitationExperience({ passcode }) {
                                         className: "mx-auto"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 326,
+                                        lineNumber: 442,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2320,7 +2461,7 @@ function InvitationExperience({ passcode }) {
                                         children: "Gate pass code"
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 327,
+                                        lineNumber: 443,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2328,7 +2469,7 @@ function InvitationExperience({ passcode }) {
                                         children: household.passcode
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 328,
+                                        lineNumber: 444,
                                         columnNumber: 19
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2336,53 +2477,74 @@ function InvitationExperience({ passcode }) {
                                         children: "Please show this code at the entrance."
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 329,
+                                        lineNumber: 445,
                                         columnNumber: 19
                                     }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
-                                        href: "/api/invitation/pdf",
-                                        download: "Daniel-and-Isata-Wedding-Invitation.pdf",
-                                        className: "mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#c96b3c] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.2em] text-[#21150f] transition hover:bg-[#ac542d]",
-                                        children: "Download invitation PDF"
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: downloadInvitation,
+                                        disabled: downloadingPdf,
+                                        "aria-busy": downloadingPdf,
+                                        className: "mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#c96b3c] px-5 py-3 text-[10px] font-semibold uppercase tracking-[.2em] text-[#21150f] transition hover:bg-[#ac542d] disabled:cursor-wait disabled:opacity-70",
+                                        children: [
+                                            downloadingPdf && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                "aria-hidden": "true",
+                                                className: "h-4 w-4 animate-spin rounded-full border-2 border-[#21150f]/30 border-t-[#21150f]"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/invitation-experience.tsx",
+                                                lineNumber: 453,
+                                                columnNumber: 40
+                                            }, this),
+                                            downloadingPdf ? "Preparing invitation…" : "Download invitation PDF"
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/components/invitation-experience.tsx",
+                                        lineNumber: 446,
+                                        columnNumber: 19
+                                    }, this),
+                                    downloadError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                        role: "alert",
+                                        className: "mt-2 text-sm text-[#bc5d35]",
+                                        children: downloadError
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 330,
-                                        columnNumber: 19
+                                        lineNumber: 456,
+                                        columnNumber: 37
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "mt-2 text-xs text-[#765948]",
                                         children: "Includes the invitation and wedding program."
                                     }, void 0, false, {
                                         fileName: "[project]/components/invitation-experience.tsx",
-                                        lineNumber: 337,
+                                        lineNumber: 457,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/invitation-experience.tsx",
-                                lineNumber: 325,
+                                lineNumber: 441,
                                 columnNumber: 17
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/invitation-experience.tsx",
-                        lineNumber: 256,
+                        lineNumber: 372,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/invitation-experience.tsx",
-                    lineNumber: 249,
+                    lineNumber: 365,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/invitation-experience.tsx",
-                lineNumber: 247,
+                lineNumber: 363,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/invitation-experience.tsx",
-        lineNumber: 71,
+        lineNumber: 152,
         columnNumber: 5
     }, this);
 }

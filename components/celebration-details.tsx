@@ -61,11 +61,11 @@ const dressCodeColors = [
   { name: "Chocolate brown", color: "#402010" },
 ];
 const schedule = [
-  { time: "12:30pm", label: "Wedding ceremony", venue: "Kingdom Hall of Jehovah's Witnesses", address: "10 Lunar Street, Kissy, Freetown", text: "Join us as Isata and Daniel exchange their vows." },
-  { time: "5:00 PM", label: "Wedding dinner", venue: "20/20 Entertainment Hall", address: "Approved School Road, Portee, Freetown, Western Area", text: "Join us for dinner as we celebrate Isata and Daniel." }
+  { time: "12:30pm", label: "Wedding ceremony", venue: "Kingdom Hall of Jehovah's Witnesses", address: "10 Lunar Street, Kissy, Freetown", text: "Join us as Daniel and Isata exchange their vows." },
+  { time: "5:00 PM", label: "Wedding dinner", venue: "20/20 Entertainment Hall", address: "Approved School Road, Portee, Freetown, Western Area", text: "Join us for dinner as we celebrate Daniel and Isata." }
 ];
 const videos = [
-  { id: "Scxs7L0vhZ4", title: "Isata and Daniel's engagement film" },
+  { id: "Scxs7L0vhZ4", title: "Daniel and Isata's engagement film" },
 ];
 
 type TabKey = "story" | "gallery" | "party";
@@ -139,7 +139,7 @@ export default function CelebrationDetails() {
         <div className="relative mt-8 w-full">
           <img
             src="/images/wedding-couple-transparent.png"
-            alt="Illustration of Isata and Daniel together"
+            alt="Illustration of Daniel and Isata together"
             className="aspect-[1.45/1] w-full object-contain sm:aspect-[1.8/1]"
           />
         </div>
