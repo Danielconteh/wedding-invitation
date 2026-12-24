@@ -61,7 +61,7 @@ const dressCodeColors = [
   { name: "Chocolate brown", color: "#402010" },
 ];
 const schedule = [
-  { time: "12:30pm", label: "Wedding ceremony", venue: "Kingdom Hall of Jehovah's Witnesses", address: "10 Lunar Street, Kissy, Freetown", text: "Join us as Daniel and Isata exchange their vows." },
+  { time: "12:30pm", label: "Wedding ceremony", venue: "Kingdom Hall of Jehovah's Witnesses", address: "10 Lunar Street, Kissy, Freetown", text: "Join us as Daniel and Isata exchange their vows.", zoomId: "...", zoomPassword: "DanSat24@2027" },
   { time: "5:00 PM", label: "Wedding dinner", venue: "20/20 Entertainment Hall", address: "Approved School Road, Portee, Freetown, Western Area", text: "Join us for dinner as we celebrate Daniel and Isata." }
 ];
 const videos = [
@@ -168,6 +168,12 @@ export default function CelebrationDetails() {
                 <p className="invitation-readable text-sm leading-6 text-[#c1a58f]">{item.text}</p>
                 {item.venue && <p className="invitation-readable mt-2 break-words text-sm font-medium leading-6 text-[#f5efe6]">{item.venue}</p>}
                 {item.address && <p className="invitation-readable mt-1 break-words text-xs leading-5 tracking-wide text-[#c1a58f]">{item.address}</p>}
+                {"zoomId" in item && (
+                  <div className="invitation-readable mt-2 break-words text-xs leading-5 tracking-wide text-[#e8d5b7]">
+                    <p>Zoom ID: {item.zoomId}</p>
+                    <p>Password: {item.zoomPassword}</p>
+                  </div>
+                )}
               </div>
             </motion.article>
           ))}
@@ -181,8 +187,9 @@ export default function CelebrationDetails() {
           <h2 className="mt-3 font-serif text-4xl text-[#f5efe6]">Formal elegance</h2>
           <p className="invitation-readable mx-auto mt-4 max-w-md text-sm leading-7 text-[#c1a58f]">
             We would love to see you in warm, earthy shades of burnt orange, champagne gold, and brown.
-            Gentlemen: linen suits encouraged. Ladies: midi or floor-length dresses. No jeans, please.
           </p>
+
+          {/*   Gentlemen: linen suits encouraged. Ladies: midi or floor-length dresses. No jeans, please. */}
         </div>
         <div className="mt-7 grid grid-cols-5 gap-2">
           {dressCodeColors.map(({ name, color }) => (

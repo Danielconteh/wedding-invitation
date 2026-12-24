@@ -1,4 +1,5 @@
 "use client";
+
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { QRCodeSVG } from "qrcode.react";
@@ -28,10 +29,18 @@ export default function InvitationExperience({ passcode }: Props) {
   const [downloadError, setDownloadError] = useState("");
   const [attendance, setAttendance] = useState<Record<string, boolean>>({});
   const [plusOnes, setPlusOnes] = useState<Record<string, boolean>>({});
-  const envelope = useRef<HTMLDivElement>(null), flap = useRef<HTMLDivElement>(null), letter = useRef<HTMLDivElement>(null), leftHalf = useRef<HTMLDivElement>(null), rightHalf = useRef<HTMLDivElement>(null), sparkle = useRef<HTMLDivElement>(null), frontFloral = useRef<HTMLImageElement>(null), openTimeline = useRef<gsap.core.Timeline | null>(null);
+  const envelope = useRef<HTMLDivElement>(null), flap = useRef<HTMLDivElement>(null), letter = useRef<HTMLDivElement>(null), leftHalf = useRef<HTMLDivElement>(null), rightHalf = useRef<HTMLDivElement>(null), sparkle = useRef<HTMLDivElement>(null), frontFloral = useRef<HTMLImageElement>(null), openTimeline = useRef<gsap.core.Timeline | null>(null), closingEnvelope = useRef(false);
 
-  useEffect(() => { let live = true; fetch(`/api/gate/verify?code=${encodeURIComponent(passcode)}`).then(async response => ({ response, data: await response.json() })).then(({ response, data }) => { if (!response.ok) throw new Error(data.error); if (live) setHousehold(data.household); }).catch(() => live && setError("This invitation could not be found. Please check the link you received.")); return () => { live = false; }; }, [passcode]);
+  useEffect(() => {
+    let live = true;
+    fetch(`/api/gate/verify?code=${encodeURIComponent(passcode)}`).
+    then(async response => ({ response, data: await response.json()
 
+    })).then(({ response, data }) => {
+      if (!response.ok) throw new Error(data.error);
+      if (live) setHousehold(data.household); }).catch(() => live && setError("This invitation could not be found. Please check the link you received.")); return () => { live = false; }; }, [passcode]);
+
+      
   useLayoutEffect(() => {
     if (!household || !envelope.current || !flap.current || !letter.current || !leftHalf.current || !rightHalf.current || !frontFloral.current) return;
     const context = gsap.context(() => {
@@ -59,9 +68,27 @@ export default function InvitationExperience({ passcode }: Props) {
   }, [Boolean(household)]);
 
   function toggleEnvelope() {
-    if (opened) openTimeline.current?.reverse();
-    else openTimeline.current?.play();
-    setOpened(current => !current);
+    if (closingEnvelope.current) return;
+    const timeline = openTimeline.current;
+    if (!timeline) {
+      setOpened(current => !current);
+      return;
+    }
+
+    if (opened) {
+      closingEnvelope.current = true;
+      timeline.eventCallback("onReverseComplete", () => {
+        closingEnvelope.current = false;
+        timeline.eventCallback("onReverseComplete", null);
+        setOpened(false);
+      });
+      timeline.reverse();
+      return;
+    }
+
+    timeline.eventCallback("onReverseComplete", null);
+    timeline.play();
+    setOpened(true);
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -106,8 +133,58 @@ export default function InvitationExperience({ passcode }: Props) {
     setDownloadingPdf(true);
     setDownloadError("");
     let downloadUrl: string | null = null;
+    let captureHost: HTMLDivElement | null = null;
     try {
-      const response = await fetch(`/api/invitation/pdf?code=${encodeURIComponent(household.passcode)}`);
+      if (!household) throw new Error("The invitation is not ready to download.");
+      if (!letter.current) throw new Error("The invitation card is not ready to download.");
+      await document.fonts.ready;
+
+      const cardWidth = letter.current.offsetWidth;
+      const card = letter.current.cloneNode(true) as HTMLElement;
+      card.querySelectorAll("[data-pdf-ignore]").forEach(element => element.remove());
+      Object.assign(card.style, {
+        position: "relative",
+        inset: "auto",
+        width: `${cardWidth}px`,
+        maxWidth: "none",
+        height: "auto",
+        margin: "0",
+        opacity: "1",
+        transform: "none",
+        zIndex: "auto",
+      });
+
+      captureHost = document.createElement("div");
+      captureHost.className = "invitation-frame";
+      Object.assign(captureHost.style, {
+        position: "fixed",
+        left: "0",
+        top: "0",
+        width: `${cardWidth}px`,
+        margin: "0",
+        zIndex: "-1",
+        pointerEvents: "none",
+      });
+      captureHost.appendChild(card);
+      document.body.appendChild(captureHost);
+
+      const { toPng } = await import("html-to-image");
+      const cardImage = await toPng(card, {
+        backgroundColor: "#f8f0e5",
+        pixelRatio: 3,
+        cacheBust: true,
+        skipFonts: false,
+      });
+      const response = await fetch("/api/invitation/pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code: household.passcode,
+          cardImage,
+          cardWidth: card.offsetWidth,
+          cardHeight: card.offsetHeight,
+        }),
+      });
       if (!response.ok) {
         const contentType = response.headers.get("content-type") ?? "";
         let message = "Unable to download the invitation PDF.";
@@ -141,6 +218,7 @@ export default function InvitationExperience({ passcode }: Props) {
     } catch (cause) {
       setDownloadError(cause instanceof Error ? cause.message : "Unable to download the invitation PDF.");
     } finally {
+      captureHost?.remove();
       if (downloadUrl) URL.revokeObjectURL(downloadUrl);
       setDownloadingPdf(false);
     }
@@ -254,6 +332,10 @@ export default function InvitationExperience({ passcode }: Props) {
                     <p className="text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]">
                       10 Lunar Street, Kissy, Freetown
                     </p>
+                    <p className="break-words text-[10px] leading-relaxed text-[#766b96] sm:text-[11px]">
+                      Zoom ID: ...<br />
+                      Password: DanSat24@2027
+                    </p>
                   </div>
                   <div className="space-y-1.5 border-t border-[#c96b3c]/25 pt-3">
                     <p className="text-[9px] font-bold uppercase tracking-[.08em] text-[#9a6a22] sm:text-[10px]">
@@ -272,6 +354,7 @@ export default function InvitationExperience({ passcode }: Props) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: opened ? 1.8 : 0 }}
                   type="button"
+                  data-pdf-ignore
                   onClick={event => { event.stopPropagation(); setShowRsvp(true); }}
                   className="invitation-readable mt-5 inline-flex w-full max-w-[13rem] items-center justify-center gap-2 rounded-full border border-[#c96b3c] bg-[#c96b3c] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[.16em] text-[#21150f] transition-all duration-300 hover:bg-transparent hover:text-[#c96b3c]"
                 >

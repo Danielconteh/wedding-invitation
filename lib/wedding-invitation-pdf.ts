@@ -1,20 +1,25 @@
 import { jsPDF } from "jspdf";
 
-export function createWeddingInvitationPdf(floralSide: string, passcode: string, qrCode: Uint8Array): ArrayBuffer {
-  const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a5" });
+export function createWeddingInvitationPdf(
+  invitationCard: Uint8Array,
+  cardWidth: number,
+  cardHeight: number,
+  passcode: string,
+  qrCode: Uint8Array,
+): ArrayBuffer {
   const pageWidth = 148;
   const pageHeight = 210;
-  const textWidth = 96;
-  const textCenter = 91;
-  const floralX = 6;
-  const floralWidth = 34;
+  const textCenter = pageWidth / 2;
+  const cardX = 5;
+  const cardY = 5;
+  const cardWidthMm = pageWidth - cardX * 2;
+  const cardHeightMm = cardWidthMm * cardHeight / cardWidth;
+  const firstPageHeight = cardY + cardHeightMm + 52;
+  const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: [pageWidth, firstPageHeight] });
 
-  function decoratePage(withFlorals = false) {
+  function decoratePage() {
     pdf.setFillColor(250, 247, 239);
     pdf.rect(0, 0, pageWidth, pageHeight, "F");
-    if (withFlorals) {
-      pdf.addImage(floralSide, "PNG", floralX, 7, floralWidth, pageHeight - 14);
-    }
     pdf.setDrawColor(127, 48, 34);
     pdf.setLineWidth(0.5);
     pdf.rect(5, 5, pageWidth - 10, pageHeight - 10);
@@ -23,73 +28,30 @@ export function createWeddingInvitationPdf(floralSide: string, passcode: string,
     pdf.rect(7, 7, pageWidth - 14, pageHeight - 14);
   }
 
-  function addCenteredText(text: string, y: number, size: number, style: "normal" | "bold" | "italic" = "normal") {
-    pdf.setFont("times", style);
-    pdf.setFontSize(size);
-    pdf.setTextColor(54, 35, 29);
-    pdf.text(text, textCenter, y, { align: "center", maxWidth: textWidth });
-  }
-
-  decoratePage(true);
-  addCenteredText("Daniel Okentu Conteh", 28, 17, "italic");
-  addCenteredText("&", 37, 14, "italic");
-  addCenteredText("Isata Monjama Sheriff", 46, 17, "italic");
-  pdf.setDrawColor(208, 192, 160);
-  pdf.line(54, 53, 128, 53);
-  addCenteredText("Request the pleasure of your company to celebrate", 60, 8, "italic");
-  addCenteredText("their wedding", 64, 8, "italic");
-
-  pdf.setFont("times", "bold");
-  pdf.setFontSize(8);
-  pdf.setTextColor(154, 82, 50);
-  pdf.text("APRIL", textCenter, 75, { align: "center" });
-
-  pdf.setDrawColor(127, 105, 150);
-  pdf.setLineWidth(0.6);
-  pdf.line(61, 80, 61, 97);
-  pdf.line(121, 80, 121, 97);
-  pdf.setFont("times", "normal");
-  pdf.setFontSize(6.5);
-  pdf.setTextColor(127, 105, 150);
-  pdf.text("SATURDAY", 58, 90, { align: "right" });
-  pdf.text("AT 12:30 PM", 124, 90, { align: "left" });
-  pdf.setFontSize(21);
-  pdf.text("24", textCenter, 93, { align: "center" });
-  pdf.setFontSize(11);
-  pdf.text("2027", textCenter, 104, { align: "center" });
-
-  pdf.setFont("times", "bold");
-  pdf.setFontSize(6.5);
-  pdf.setTextColor(154, 106, 34);
-  pdf.text("WEDDING CEREMONY · 12:30 PM", textCenter, 113, { align: "center" });
-  pdf.setFont("times", "normal");
-  pdf.setFontSize(7);
-  pdf.setTextColor(118, 107, 150);
-  pdf.text(["Kingdom Hall of Jehovah's Witnesses", "10 Lunar Street, Kissy, Freetown"], textCenter, 118, { align: "center", lineHeightFactor: 1.2 });
-  pdf.setDrawColor(208, 192, 160);
-  pdf.line(57, 128, 125, 128);
-  pdf.setFont("times", "bold");
-  pdf.setFontSize(6.5);
-  pdf.setTextColor(154, 106, 34);
-  pdf.text("WEDDING DINNER · 5:00 PM", textCenter, 134, { align: "center" });
-  pdf.setFont("times", "normal");
-  pdf.setFontSize(7);
-  pdf.setTextColor(118, 107, 150);
-  pdf.text(["20/20 Entertainment Hall, Approved School Road", "Portee, Freetown, Western Area"], textCenter, 139, { align: "center", lineHeightFactor: 1.2 });
-
-  pdf.addImage(qrCode, "PNG", 78.5, 147, 25, 25);
+  pdf.setFillColor(248, 240, 229);
+  pdf.rect(0, 0, pageWidth, firstPageHeight, "F");
+  pdf.addImage(invitationCard, "PNG", cardX, cardY, cardWidthMm, cardHeightMm);
+  pdf.setDrawColor(201, 107, 60);
+  pdf.setLineDashPattern([1, 1], 0);
+  pdf.line(25, cardY + cardHeightMm + 5, 123, cardY + cardHeightMm + 5);
+  pdf.setLineDashPattern([], 0);
+  pdf.addImage(qrCode, "PNG", textCenter - 12, cardY + cardHeightMm + 8, 24, 24);
   pdf.setFont("times", "bold");
   pdf.setFontSize(6);
   pdf.setTextColor(154, 82, 50);
-  pdf.text("GATE PASS CODE", textCenter, 177, { align: "center" });
+  pdf.text("GATE PASS CODE", textCenter, cardY + cardHeightMm + 36, { align: "center" });
   pdf.setFont("courier", "bold");
   pdf.setFontSize(11);
   pdf.setTextColor(54, 35, 29);
-  pdf.text(passcode, textCenter, 184, { align: "center" });
+  pdf.text(passcode, textCenter, cardY + cardHeightMm + 43, { align: "center" });
 
   pdf.addPage("a5", "portrait");
+  pdf.setPage(2);
   decoratePage();
-  addCenteredText("Wedding Program", 29, 23, "italic");
+  pdf.setFont("times", "italic");
+  pdf.setFontSize(23);
+  pdf.setTextColor(54, 35, 29);
+  pdf.text("Wedding Program", textCenter, 29, { align: "center" });
   pdf.setDrawColor(201, 107, 60);
   pdf.line(30, 35, 60, 35);
   pdf.setFillColor(127, 48, 34);
